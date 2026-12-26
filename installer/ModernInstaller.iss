@@ -47,4 +47,4 @@ Name: "{group}\ZeroTrace"; Filename: "{app}\ZeroTrace.exe"
 Name: "{autodesktop}\ZeroTrace"; Filename: "{app}\ZeroTrace.exe"; Tasks: desktopicon
 
 [Run]
-Filename: "{app}\ZeroTrace.exe"; Description: "{cm:LaunchProgram,ZeroTrace}"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\ZeroTrace.exe"; Description: "{cm:LaunchProgram,ZeroTrace}"; Flags: nowait postinstall skipifsilent shellexec
