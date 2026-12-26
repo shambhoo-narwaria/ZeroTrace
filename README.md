@@ -6,12 +6,13 @@
 
 Remove large batches of unwanted applications, clean leftover files & registry entries, and manage Windows startup items — now with a fast, clean, Mica-styled Dark & Light UI.
 
+[![Website](https://img.shields.io/badge/Website-Live%20Preview-0E94B8?style=for-the-badge)](https://shambhoo-narwaria.github.io/Uninstaller/)
 [![.NET 8](https://img.shields.io/badge/.NET-8.0-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/download/dotnet/8.0)
 [![WPF Fluent UI](https://img.shields.io/badge/UI-WPF%20%2B%20Fluent%20Design-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/lepoco/wpfui)
 [![Platform](https://img.shields.io/badge/OS-Windows%2010%20%2F%2011-0078D6?style=for-the-badge&logo=windows11&logoColor=white)](#system-requirements)
 [![License](https://img.shields.io/badge/License-Apache%202.0-10B981?style=for-the-badge)](Licence.txt)
 
-[Features](#key-features) • [Modern UI vs Classic](#whats-new-in-the-modern-ui) • [Architecture](#architecture) • [Build & Run](#build--run) • [Contributing](#contributing) • [Credits](#credits--license)
+[Website](https://shambhoo-narwaria.github.io/Uninstaller/) • [Download](#download) • [Features](#key-features) • [Modern UI vs Classic](#whats-new-in-the-modern-ui) • [Architecture](#architecture) • [Build & Run](#build--run) • [Credits](#credits--license)
 
 </div>
 
