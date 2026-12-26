@@ -1,4 +1,4 @@
-name: Release Modern UI
+name: Release ZeroTrace
 
 on:
   push:
@@ -47,7 +47,7 @@ jobs:
           echo "version=$v" >> $env:GITHUB_OUTPUT
           echo "tag=v$v" >> $env:GITHUB_OUTPUT
 
-      - name: Build & Package Modern UI + uninstaller.exe (win-x64)
+      - name: Build & Package ZeroTrace + Uninstaller.exe (win-x64)
         shell: pwsh
         run: |
           .\publish-modern.ps1 -Version "${{ steps.ver.outputs.version }}" -Configuration Release -Platform x64
@@ -55,7 +55,7 @@ jobs:
       - name: Upload Build Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: BCUninstaller-Modern-win-x64
+          name: ZeroTrace-win-x64
           path: |
             releases/uninstaller.exe
             releases/*.zip
@@ -65,7 +65,7 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
-          name: "Bulk Crap Uninstaller Modern UI ${{ steps.ver.outputs.tag }}"
+          name: "ZeroTrace ${{ steps.ver.outputs.tag }}"
           generate_release_notes: true
           files: |
             releases/uninstaller.exe

@@ -1,15 +1,15 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <AssemblyName>BCUninstaller.Modern</AssemblyName>
+    <AssemblyName>ZeroTrace</AssemblyName>
     <RootNamespace>BulkCrapUninstaller.ModernUI</RootNamespace>
     <UseWPF>true</UseWPF>
     <UseWindowsForms>false</UseWindowsForms>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <Product>Bulk Crap Uninstaller (Modern UI)</Product>
-    <AssemblyTitle>Modern Fluent UI for Bulk Crap Uninstaller</AssemblyTitle>
-    <ApplicationIcon>..\BulkCrapUninstaller\Resources\logo.ico</ApplicationIcon>
+    <Product>ZeroTrace</Product>
+    <AssemblyTitle>ZeroTrace — Modern Windows 11 Uninstaller powered by Bulk Crap Uninstaller</AssemblyTitle>
+    <ApplicationIcon>Resources\app.ico</ApplicationIcon>
   </PropertyGroup>
 
   <ItemGroup>

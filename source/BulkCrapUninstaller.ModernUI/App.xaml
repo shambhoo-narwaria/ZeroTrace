@@ -9,7 +9,8 @@
             <ResourceDictionary.MergedDictionaries>
                 <ui:ThemesDictionary Theme="Dark" />
                 <ui:ControlsDictionary />
-                <ResourceDictionary Source="Themes/DarkTheme.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/Themes/BcuDark.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/Themes/BcuFoundations.xaml" />
             </ResourceDictionary.MergedDictionaries>
 
             <conv:BoolToVisibilityConverter x:Key="BoolToVis" />
@@ -17,41 +18,10 @@
             <conv:NullToVisibilityConverter x:Key="NullToVis" />
             <conv:CountToVisibilityConverter x:Key="CountToVis" />
             <conv:InverseBoolConverter x:Key="InverseBool" />
-            <conv:ConfidenceToBrushConverter x:Key="ConfidenceToBrush" />
+            <conv:ConfidenceToFgBrushConverter x:Key="ConfidenceToFg" />
+            <conv:ConfidenceToBgBrushConverter x:Key="ConfidenceToBg" />
+            <conv:ConfidenceToBorderBrushConverter x:Key="ConfidenceToBorder" />
             <conv:UninstallStatusToBrushConverter x:Key="StatusToBrush" />
-
-            <Style x:Key="FilterPillStyle" TargetType="RadioButton">
-                <Setter Property="Cursor" Value="Hand" />
-                <Setter Property="Padding" Value="12,6" />
-                <Setter Property="FontSize" Value="12" />
-                <Setter Property="FontWeight" Value="SemiBold" />
-                <Setter Property="Foreground" Value="{DynamicResource AppTextSecondaryBrush}" />
-                <Setter Property="Template">
-                    <Setter.Value>
-                        <ControlTemplate TargetType="RadioButton">
-                            <Border x:Name="PillBorder"
-                                    Background="{DynamicResource AppCardBrush}"
-                                    BorderBrush="{DynamicResource AppBorderBrush}"
-                                    BorderThickness="1"
-                                    CornerRadius="14"
-                                    Padding="{TemplateBinding Padding}">
-                                <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
-                            </Border>
-                            <ControlTemplate.Triggers>
-                                <Trigger Property="IsMouseOver" Value="True">
-                                    <Setter TargetName="PillBorder" Property="Background" Value="{DynamicResource AppCardHoverBrush}" />
-                                    <Setter Property="Foreground" Value="{DynamicResource AppTextPrimaryBrush}" />
-                                </Trigger>
-                                <Trigger Property="IsChecked" Value="True">
-                                    <Setter TargetName="PillBorder" Property="Background" Value="{DynamicResource AppAccentBrush}" />
-                                    <Setter TargetName="PillBorder" Property="BorderBrush" Value="{DynamicResource AppAccentBrightBrush}" />
-                                    <Setter Property="Foreground" Value="#FFFFFF" />
-                                </Trigger>
-                            </ControlTemplate.Triggers>
-                        </ControlTemplate>
-                    </Setter.Value>
-                </Setter>
-            </Style>
         </ResourceDictionary>
     </Application.Resources>
 </Application>

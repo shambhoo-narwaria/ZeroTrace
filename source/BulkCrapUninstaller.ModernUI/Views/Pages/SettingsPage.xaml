@@ -4,21 +4,34 @@
              xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml">
 
     <ScrollViewer VerticalScrollBarVisibility="Auto">
-        <StackPanel Margin="24,18,24,28" MaxWidth="820" HorizontalAlignment="Left">
-            <TextBlock Text="Settings" FontSize="24" FontWeight="SemiBold" />
-            <TextBlock Text="Customize appearance, all BCU detection sources, safety defaults, and caching"
-                       FontSize="13" Opacity="0.65" Margin="0,2,0,18" />
+        <StackPanel Margin="20,16,20,28" MaxWidth="820" HorizontalAlignment="Left">
+            <TextBlock Text="Settings" Style="{StaticResource BcuPageTitleStyle}" />
+            <TextBlock Text="Customize appearance, row density, detection sources, safety defaults, and caching"
+                       FontFamily="{StaticResource BcuFontText}"
+                       FontSize="13"
+                       Foreground="{DynamicResource BcuTextSecondaryBrush}"
+                       Margin="0,2,0,18" />
 
             <!-- Appearance -->
-            <TextBlock Text="Appearance" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,8" />
-            <ui:CardControl Icon="{ui:SymbolIcon DarkTheme24}" Margin="0,0,0,18">
+            <TextBlock Text="Appearance &amp; Density" Style="{StaticResource BcuSectionTitleStyle}" Margin="0,0,0,8" />
+            <ui:CardControl Icon="{ui:SymbolIcon DarkTheme24}" Margin="0,0,0,8">
                 <ui:CardControl.Header>
                     <StackPanel>
-                        <TextBlock Text="Dark Mode" FontWeight="SemiBold" />
-                        <TextBlock Text="Use Windows 11 dark Mica appearance across all views" FontSize="12" Opacity="0.65" />
+                        <TextBlock Text="Dark Mode (Precision Obsidian-Slate)" FontWeight="SemiBold" />
+                        <TextBlock Text="Switch between anti-halation Obsidian-Slate Dark and Alabaster-Slate Light" FontSize="12" Foreground="{DynamicResource BcuTextSecondaryBrush}" />
                     </StackPanel>
                 </ui:CardControl.Header>
                 <ui:ToggleSwitch IsChecked="{Binding IsDarkTheme, Mode=TwoWay}" />
+            </ui:CardControl>
+
+            <ui:CardControl Icon="{ui:SymbolIcon TextDensity24}" Margin="0,0,0,18">
+                <ui:CardControl.Header>
+                    <StackPanel>
+                        <TextBlock Text="Compact Table Density" FontWeight="SemiBold" />
+                        <TextBlock Text="Use 30 px compact rows (~20% more visible apps) instead of 38 px standard rows" FontSize="12" Foreground="{DynamicResource BcuTextSecondaryBrush}" />
+                    </StackPanel>
+                </ui:CardControl.Header>
+                <ui:ToggleSwitch IsChecked="{Binding UseCompactDensity, Mode=TwoWay}" />
             </ui:CardControl>
 
             <!-- List Visibility -->

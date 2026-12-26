@@ -11,7 +11,7 @@ public partial class App : Application
 
     protected override void OnStartup(StartupEventArgs e)
     {
-        AppLogger.Info("Startup", $"Launching BCUninstaller.Modern (PID {Environment.ProcessId}, Log: {AppLogger.LogFilePath})");
+        AppLogger.Info("Startup", $"Launching ZeroTrace (PID {Environment.ProcessId}, Log: {AppLogger.LogFilePath})");
 
         AppDomain.CurrentDomain.UnhandledException += (_, args) =>
         {
@@ -35,7 +35,7 @@ public partial class App : Application
 
             MessageBox.Show(
                 $"An unexpected error occurred:\n\n{detail}\n\nFull details saved to:\n{AppLogger.LogFilePath}",
-                "Bulk Crap Uninstaller",
+                "ZeroTrace",
                 MessageBoxButton.OK,
                 MessageBoxImage.Error);
             args.Handled = true;
@@ -57,27 +57,7 @@ public partial class App : Application
 
     public static void ApplyTheme(bool isDark)
     {
-        var theme = isDark ? ApplicationTheme.Dark : ApplicationTheme.Light;
-        ApplicationThemeManager.Apply(theme, Wpf.Ui.Controls.WindowBackdropType.None, true);
-        ApplicationAccentColorManager.Apply(
-            System.Windows.Media.Color.FromRgb(0x3B, 0x66, 0xBC),
-            theme);
-
-        if (Current?.Resources?.MergedDictionaries is { } dicts)
-        {
-            var existing = dicts.FirstOrDefault(d =>
-                d.Source is not null &&
-                (d.Source.OriginalString.Contains("Themes/DarkTheme.xaml", StringComparison.OrdinalIgnoreCase) ||
-                 d.Source.OriginalString.Contains("Themes/LightTheme.xaml", StringComparison.OrdinalIgnoreCase)));
-
-            if (existing is not null)
-                dicts.Remove(existing);
-
-            var nextUri = isDark
-                ? new Uri("Themes/DarkTheme.xaml", UriKind.Relative)
-                : new Uri("Themes/LightTheme.xaml", UriKind.Relative);
-            dicts.Add(new ResourceDictionary { Source = nextUri });
-        }
+        BcuThemeService.ApplyTheme(isDark);
     }
 
     public static void ConfigureUninstallTools()

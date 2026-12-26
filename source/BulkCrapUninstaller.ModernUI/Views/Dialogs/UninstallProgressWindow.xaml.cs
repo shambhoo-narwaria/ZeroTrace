@@ -35,7 +35,21 @@ public partial class UninstallProgressWindow : FluentWindow
         if (simulate)
         {
             DryRunBanner.Visibility = Visibility.Visible;
-            StartButton.Content = "Start Dry Run";
+            StartButton.Content = $"Simulate Uninstall ({targets.Count})";
+            if (Application.Current?.TryFindResource("BcuInfoSoftBgBrush") is System.Windows.Media.Brush infoBg)
+                StartButton.Background = infoBg;
+            if (Application.Current?.TryFindResource("BcuInfoPrimaryBrush") is System.Windows.Media.Brush infoFg)
+                StartButton.Foreground = infoFg;
+            if (Application.Current?.TryFindResource("BcuInfoSoftBorderBrush") is System.Windows.Media.Brush infoBorder)
+            {
+                StartButton.BorderBrush = infoBorder;
+                StartButton.BorderThickness = new Thickness(1);
+            }
+            CloseButton.Content = "Close";
+        }
+        else
+        {
+            StartButton.Content = targets.Count == 1 ? "Uninstall 1 App" : $"Uninstall {targets.Count} Apps";
         }
 
         QueueList.ItemsSource = _queueItems;
@@ -75,7 +89,7 @@ public partial class UninstallProgressWindow : FluentWindow
             {
                 try
                 {
-                    SysRestore.StartRestore($"BCUninstaller: Removing {_targets.Count} app(s)", out _restoreSeqNum, 0);
+                    SysRestore.StartRestore($"ZeroTrace: Removing {_targets.Count} app(s)", out _restoreSeqNum, 0);
                 }
                 catch
                 {

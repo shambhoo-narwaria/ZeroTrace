@@ -3,7 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml">
 
-    <Grid Margin="24,18,24,18">
+    <Grid Margin="20,16,20,16">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
@@ -11,11 +11,14 @@
         </Grid.RowDefinitions>
 
         <!-- Header -->
-        <DockPanel Grid.Row="0" Margin="0,0,0,14">
+        <DockPanel Grid.Row="0" Margin="0,0,0,12">
             <StackPanel DockPanel.Dock="Left">
-                <TextBlock Text="Startup Manager" FontSize="24" FontWeight="SemiBold" />
-                <TextBlock Text="Enable, disable, backup, or remove programs that launch with Windows"
-                           FontSize="13" Opacity="0.65" Margin="0,2,0,0" />
+                <TextBlock Text="Startup Manager" Style="{StaticResource BcuPageTitleStyle}" />
+                <TextBlock Text="Enable, disable, back up, or remove programs that launch with Windows"
+                           FontFamily="{StaticResource BcuFontText}"
+                           FontSize="13"
+                           Foreground="{DynamicResource BcuTextSecondaryBrush}"
+                           Margin="0,2,0,0" />
             </StackPanel>
 
             <ui:Button DockPanel.Dock="Right"
@@ -31,23 +34,27 @@
         <!-- Search, Status Filter Pills & Count -->
         <DockPanel Grid.Row="1" Margin="0,0,0,12">
             <ui:TextBox DockPanel.Dock="Left"
-                        Width="280"
+                        Width="260"
+                        Background="{DynamicResource BcuSurfaceInputBrush}"
+                        BorderBrush="{DynamicResource BcuBorderControlBrush}"
                         PlaceholderText="Filter startup programs..."
                         Text="{Binding SearchQuery, UpdateSourceTrigger=PropertyChanged}"
                         Icon="{ui:SymbolIcon Search24}"
                         Margin="0,0,12,0" />
 
             <WrapPanel DockPanel.Dock="Left" VerticalAlignment="Center">
-                <RadioButton GroupName="StartupFilter" Content="All" IsChecked="True" Click="StatusPill_Click" Tag="All" Style="{StaticResource FilterPillStyle}" Margin="0,0,6,0" Padding="10,6" />
-                <RadioButton GroupName="StartupFilter" Content="Enabled" Click="StatusPill_Click" Tag="Enabled" Style="{StaticResource FilterPillStyle}" Margin="0,0,6,0" Padding="10,6" />
-                <RadioButton GroupName="StartupFilter" Content="Disabled" Click="StatusPill_Click" Tag="Disabled" Style="{StaticResource FilterPillStyle}" Padding="10,6" />
+                <RadioButton GroupName="StartupFilter" Content="All" IsChecked="True" Click="StatusPill_Click" Tag="All" Style="{StaticResource FilterPillStyle}" Margin="0,0,6,0" />
+                <RadioButton GroupName="StartupFilter" Content="Enabled" Click="StatusPill_Click" Tag="Enabled" Style="{StaticResource FilterPillStyle}" Margin="0,0,6,0" />
+                <RadioButton GroupName="StartupFilter" Content="Disabled" Click="StatusPill_Click" Tag="Disabled" Style="{StaticResource FilterPillStyle}" />
             </WrapPanel>
 
             <TextBlock DockPanel.Dock="Right"
                        HorizontalAlignment="Right"
                        VerticalAlignment="Center"
-                       Opacity="0.7"
-                       FontSize="13">
+                       FontFamily="{StaticResource BcuFontText}"
+                       FontSize="13"
+                       Foreground="{DynamicResource BcuTextSecondaryBrush}"
+                       Typography.NumeralAlignment="Tabular">
                 <Run Text="{Binding EnabledCount, Mode=OneWay}" FontWeight="SemiBold" />
                 <Run Text=" enabled / " />
                 <Run Text="{Binding TotalCount, Mode=OneWay}" />
@@ -57,16 +64,17 @@
 
         <!-- Startup List -->
         <Border Grid.Row="2"
-                Background="{DynamicResource AppCardBrush}"
-                BorderBrush="{DynamicResource AppBorderBrush}"
+                Background="{DynamicResource BcuSurfaceCardBrush}"
+                BorderBrush="{DynamicResource BcuBorderHairlineBrush}"
                 BorderThickness="1"
-                CornerRadius="10">
+                CornerRadius="{StaticResource BcuCardCornerRadius}"
+                ClipToBounds="True">
             <Grid>
                 <StackPanel VerticalAlignment="Center"
                             HorizontalAlignment="Center"
                             Visibility="{Binding IsLoading, Converter={StaticResource BoolToVis}}">
                     <ui:ProgressRing IsIndeterminate="True" Width="40" Height="40" Margin="0,0,0,10" />
-                    <TextBlock Text="Loading startup items..." FontSize="14" Opacity="0.75" />
+                    <TextBlock Text="Loading startup items..." FontFamily="{StaticResource BcuFontText}" FontSize="13" Foreground="{DynamicResource BcuTextSecondaryBrush}" />
                 </StackPanel>
 
                 <ListView ItemsSource="{Binding Items}"
@@ -78,7 +86,9 @@
                         <Style TargetType="ListViewItem">
                             <Setter Property="HorizontalContentAlignment" Value="Stretch" />
                             <Setter Property="Padding" Value="14,10" />
-                            <Setter Property="Margin" Value="6,2" />
+                            <Setter Property="Margin" Value="0" />
+                            <Setter Property="BorderBrush" Value="{DynamicResource BcuBorderDividerBrush}" />
+                            <Setter Property="BorderThickness" Value="0,0,0,1" />
                         </Style>
                     </ListView.ItemContainerStyle>
                     <ListView.ItemTemplate>
@@ -86,24 +96,26 @@
                             <Grid>
                                 <Grid.ColumnDefinitions>
                                     <ColumnDefinition Width="*" />
-                                    <ColumnDefinition Width="150" />
+                                    <ColumnDefinition Width="156" />
                                     <ColumnDefinition Width="Auto" />
                                     <ColumnDefinition Width="Auto" />
                                 </Grid.ColumnDefinitions>
 
                                 <StackPanel Grid.Column="0" VerticalAlignment="Center" Margin="0,0,12,0">
-                                    <TextBlock Text="{Binding ProgramName}" FontSize="14" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
-                                    <TextBlock Text="{Binding Company}" FontSize="12" Opacity="0.65" TextTrimming="CharacterEllipsis" />
-                                    <TextBlock Text="{Binding Command}" FontSize="11" FontFamily="Consolas" Opacity="0.5" TextTrimming="CharacterEllipsis" Margin="0,2,0,0" ToolTip="{Binding Command}" />
+                                    <TextBlock Text="{Binding ProgramName}" FontFamily="{StaticResource BcuFontText}" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource BcuTextPrimaryBrush}" TextTrimming="CharacterEllipsis" />
+                                    <TextBlock Text="{Binding Company}" FontFamily="{StaticResource BcuFontSmall}" FontSize="12" Foreground="{DynamicResource BcuTextSecondaryBrush}" TextTrimming="CharacterEllipsis" />
+                                    <TextBlock Text="{Binding Command}" Style="{StaticResource BcuTextRegistryPathStyle}" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" Margin="0,2,0,0" ToolTip="{Binding Command}" />
                                 </StackPanel>
 
                                 <Border Grid.Column="1"
-                                        Background="{DynamicResource AppAccentSoftBrush}"
-                                        CornerRadius="6"
+                                        Background="{DynamicResource BcuAccentSoftBgBrush}"
+                                        BorderBrush="{DynamicResource BcuAccentSoftBorderBrush}"
+                                        BorderThickness="1"
+                                        CornerRadius="{StaticResource BcuBadgeCornerRadius}"
                                         Padding="8,3"
                                         HorizontalAlignment="Left"
                                         VerticalAlignment="Center">
-                                    <TextBlock Text="{Binding Location}" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource AppCyanBrush}" TextTrimming="CharacterEllipsis" MaxWidth="130" />
+                                    <TextBlock Text="{Binding Location}" FontFamily="{StaticResource BcuFontSmall}" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource BcuAccentPrimaryBrush}" TextTrimming="CharacterEllipsis" MaxWidth="136" />
                                 </Border>
 
                                 <ui:ToggleSwitch Grid.Column="2"

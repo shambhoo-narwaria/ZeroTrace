@@ -63,6 +63,13 @@ public sealed partial class AppsViewModel : ObservableObject
     [ObservableProperty]
     private string _selectedSizeFormatted = "0 MB";
 
+    public double RowHeight => App.Settings.Current.UseCompactDensity ? 30.0 : 38.0;
+
+    public void RefreshDensity()
+    {
+        OnPropertyChanged(nameof(RowHeight));
+    }
+
     public IReadOnlyList<ApplicationUninstallerEntry> AllRawEntries =>
         _allItems.Select(x => x.Entry).ToList();
 

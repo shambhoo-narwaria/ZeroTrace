@@ -3,21 +3,26 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml">
 
-    <Grid Margin="24,18,24,18">
+    <Grid Margin="20,16,20,16">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
             <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
         <!-- Header -->
-        <DockPanel Grid.Row="0" Margin="0,0,0,14">
+        <DockPanel Grid.Row="0" Margin="0,0,0,12">
             <StackPanel DockPanel.Dock="Left">
-                <TextBlock Text="Leftover Cleaner" FontSize="24" FontWeight="SemiBold" />
-                <TextBlock Text="Detect, filter by safety confidence, backup, and remove leftover files &amp; registry keys"
-                           FontSize="13" Opacity="0.65" Margin="0,2,0,0" />
+                <TextBlock Text="Leftover Cleaner" Style="{StaticResource BcuPageTitleStyle}" />
+                <TextBlock Text="Audit orphaned files and registry keys with triple-encoded safety confidence badges"
+                           FontFamily="{StaticResource BcuFontText}"
+                           FontSize="13"
+                           Foreground="{DynamicResource BcuTextSecondaryBrush}"
+                           Margin="0,2,0,0" />
             </StackPanel>
 
             <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Right">
@@ -34,10 +39,10 @@
 
         <!-- Status Banner -->
         <Border Grid.Row="1"
-                Background="{DynamicResource AppCardBrush}"
-                BorderBrush="{DynamicResource AppBorderBrush}"
+                Background="{DynamicResource BcuSurfaceCardBrush}"
+                BorderBrush="{DynamicResource BcuBorderHairlineBrush}"
                 BorderThickness="1"
-                CornerRadius="8"
+                CornerRadius="{StaticResource BcuCardCornerRadius}"
                 Padding="14,10"
                 Margin="0,0,0,12">
             <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
@@ -47,36 +52,43 @@
                                  Visibility="{Binding IsScanning, Converter={StaticResource BoolToVis}}" />
                 <ui:SymbolIcon Symbol="Info24"
                                FontSize="16"
-                               Foreground="{DynamicResource AppCyanBrush}"
+                               Foreground="{DynamicResource BcuInfoPrimaryBrush}"
                                Margin="0,0,10,0"
                                Visibility="{Binding IsScanning, Converter={StaticResource InverseBoolToVis}}" />
-                <TextBlock Text="{Binding StatusMessage}" FontSize="13" VerticalAlignment="Center" TextWrapping="Wrap" />
+                <TextBlock Text="{Binding StatusMessage}"
+                           FontFamily="{StaticResource BcuFontText}"
+                           FontSize="13"
+                           Foreground="{DynamicResource BcuTextPrimaryBrush}"
+                           VerticalAlignment="Center"
+                           TextWrapping="Wrap" />
             </StackPanel>
         </Border>
 
         <!-- Confidence Filter Pills + Backup Toggle -->
         <DockPanel Grid.Row="2" Margin="0,0,0,12">
             <WrapPanel DockPanel.Dock="Left" VerticalAlignment="Center">
-                <RadioButton GroupName="JunkFilter" Content="All" IsChecked="True" Click="ConfidencePill_Click" Tag="All" Style="{StaticResource FilterPillStyle}" Margin="0,0,6,0" Padding="10,6" />
-                <RadioButton GroupName="JunkFilter" Content="Very Safe" Click="ConfidencePill_Click" Tag="VeryGood" Style="{StaticResource FilterPillStyle}" Margin="0,0,6,0" Padding="10,6" />
-                <RadioButton GroupName="JunkFilter" Content="Safe" Click="ConfidencePill_Click" Tag="Good" Style="{StaticResource FilterPillStyle}" Margin="0,0,6,0" Padding="10,6" />
-                <RadioButton GroupName="JunkFilter" Content="Review" Click="ConfidencePill_Click" Tag="Questionable" Style="{StaticResource FilterPillStyle}" Margin="0,0,6,0" Padding="10,6" />
-                <RadioButton GroupName="JunkFilter" Content="Risky" Click="ConfidencePill_Click" Tag="Bad" Style="{StaticResource FilterPillStyle}" Padding="10,6" />
+                <RadioButton GroupName="JunkFilter" Content="All" IsChecked="True" Click="ConfidencePill_Click" Tag="All" Style="{StaticResource FilterPillStyle}" Margin="0,0,6,0" />
+                <RadioButton GroupName="JunkFilter" Content="Very Safe" Click="ConfidencePill_Click" Tag="VeryGood" Style="{StaticResource FilterPillStyle}" Margin="0,0,6,0" />
+                <RadioButton GroupName="JunkFilter" Content="Safe" Click="ConfidencePill_Click" Tag="Good" Style="{StaticResource FilterPillStyle}" Margin="0,0,6,0" />
+                <RadioButton GroupName="JunkFilter" Content="Review" Click="ConfidencePill_Click" Tag="Questionable" Style="{StaticResource FilterPillStyle}" Margin="0,0,6,0" />
+                <RadioButton GroupName="JunkFilter" Content="Risky" Click="ConfidencePill_Click" Tag="Bad" Style="{StaticResource FilterPillStyle}" />
             </WrapPanel>
 
             <CheckBox DockPanel.Dock="Right"
-                      Content="Backup items before deleting"
+                      Content="Backup registry &amp; files before deleting"
                       IsChecked="{Binding BackupBeforeDelete, Mode=TwoWay}"
+                      BorderBrush="{DynamicResource BcuBorderControlBrush}"
                       HorizontalAlignment="Right"
                       VerticalAlignment="Center" />
         </DockPanel>
 
-        <!-- Junk List -->
+        <!-- Layer 2: Leftover Items List -->
         <Border Grid.Row="3"
-                Background="{DynamicResource AppCardBrush}"
-                BorderBrush="{DynamicResource AppBorderBrush}"
+                Background="{DynamicResource BcuSurfaceCardBrush}"
+                BorderBrush="{DynamicResource BcuBorderHairlineBrush}"
                 BorderThickness="1"
-                CornerRadius="10">
+                CornerRadius="{StaticResource BcuCardCornerRadius}"
+                ClipToBounds="True">
             <ListView ItemsSource="{Binding Items}"
                       Background="Transparent"
                       BorderThickness="0"
@@ -84,8 +96,10 @@
                 <ListView.ItemContainerStyle>
                     <Style TargetType="ListViewItem">
                         <Setter Property="HorizontalContentAlignment" Value="Stretch" />
-                        <Setter Property="Padding" Value="12,9" />
-                        <Setter Property="Margin" Value="6,2" />
+                        <Setter Property="Padding" Value="12,8" />
+                        <Setter Property="Margin" Value="0" />
+                        <Setter Property="BorderBrush" Value="{DynamicResource BcuBorderDividerBrush}" />
+                        <Setter Property="BorderThickness" Value="0,0,0,1" />
                     </Style>
                 </ListView.ItemContainerStyle>
                 <ListView.ItemTemplate>
@@ -93,36 +107,48 @@
                         <Grid>
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="34" />
-                                <ColumnDefinition Width="96" />
+                                <ColumnDefinition Width="116" />
                                 <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="120" />
+                                <ColumnDefinition Width="118" />
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
 
                             <CheckBox Grid.Column="0"
                                       IsChecked="{Binding IsSelected, Mode=TwoWay}"
+                                      BorderBrush="{DynamicResource BcuBorderControlBrush}"
                                       VerticalAlignment="Center" />
 
+                            <!-- Triple-Encoded WCAG AAA Safety Pill (Bg + Border + Unique Glyph + Label) -->
                             <Border Grid.Column="1"
-                                    CornerRadius="6"
+                                    CornerRadius="{StaticResource BcuBadgeCornerRadius}"
                                     Padding="8,3"
                                     HorizontalAlignment="Left"
                                     VerticalAlignment="Center"
-                                    Background="{DynamicResource SubtleFillColorSecondaryBrush}">
+                                    Background="{Binding Confidence, Converter={StaticResource ConfidenceToBg}}"
+                                    BorderBrush="{Binding Confidence, Converter={StaticResource ConfidenceToBorder}}"
+                                    BorderThickness="1">
                                 <StackPanel Orientation="Horizontal">
-                                    <Ellipse Width="7" Height="7"
-                                             Fill="{Binding Confidence, Converter={StaticResource ConfidenceToBrush}}"
-                                             Margin="0,0,6,0" />
-                                    <TextBlock Text="{Binding ConfidenceText}" FontSize="11" FontWeight="SemiBold" />
+                                    <ui:SymbolIcon Symbol="{Binding ConfidenceGlyph}"
+                                                   FontSize="13"
+                                                   Foreground="{Binding Confidence, Converter={StaticResource ConfidenceToFg}}"
+                                                   Margin="0,0,5,0" />
+                                    <TextBlock Text="{Binding ConfidenceText}"
+                                               FontFamily="{StaticResource BcuFontSmall}"
+                                               FontSize="12"
+                                               FontWeight="SemiBold"
+                                               Foreground="{Binding Confidence, Converter={StaticResource ConfidenceToFg}}" />
                                 </StackPanel>
                             </Border>
 
+                            <!-- Monospace Slashed-Zero Path & App -->
                             <StackPanel Grid.Column="2" VerticalAlignment="Center" Margin="8,0,12,0">
                                 <TextBlock Text="{Binding DisplayName}"
-                                           FontSize="13" FontWeight="Medium"
+                                           Style="{StaticResource BcuTextRegistryPathStyle}"
+                                           Foreground="{DynamicResource BcuTextPrimaryBrush}"
+                                           TextWrapping="NoWrap"
                                            TextTrimming="CharacterEllipsis"
                                            ToolTip="{Binding DisplayName}" />
-                                <TextBlock FontSize="11" Opacity="0.6" Margin="0,2,0,0">
+                                <TextBlock FontFamily="{StaticResource BcuFontSmall}" FontSize="12" Foreground="{DynamicResource BcuTextMutedBrush}" Margin="0,2,0,0">
                                     <Run Text="{Binding AppName, Mode=OneWay}" />
                                     <Run Text=" • " />
                                     <Run Text="{Binding Category, Mode=OneWay}" />
@@ -131,7 +157,9 @@
 
                             <TextBlock Grid.Column="3"
                                        Text="{Binding Kind}"
-                                       FontSize="12" Opacity="0.7"
+                                       FontFamily="{StaticResource BcuFontSmall}"
+                                       FontSize="12"
+                                       Foreground="{DynamicResource BcuTextSecondaryBrush}"
                                        VerticalAlignment="Center" />
 
                             <ui:Button Grid.Column="4"
@@ -145,28 +173,86 @@
             </ListView>
         </Border>
 
-        <!-- Bottom Action Bar -->
+        <!-- Rung 2: Caution / Review Inline Amber Notice -->
         <Border Grid.Row="4"
-                Margin="0,12,0,0"
-                Padding="16,12"
-                CornerRadius="10"
-                Background="{DynamicResource AppCardBrush}"
-                BorderBrush="{DynamicResource AppBorderBrush}"
+                Margin="0,10,0,0"
+                Padding="14,9"
+                CornerRadius="{StaticResource BcuCardCornerRadius}"
+                Background="{DynamicResource BcuStatusCautionBgBrush}"
+                BorderBrush="{DynamicResource BcuStatusCautionBorderBrush}"
+                BorderThickness="1"
+                Visibility="{Binding HasSelectedReview, Converter={StaticResource BoolToVis}}">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <ui:SymbolIcon Symbol="Warning24" FontSize="16" Foreground="{DynamicResource BcuStatusCautionFgBrush}" Margin="0,0,8,0" />
+                <TextBlock Text="{Binding SelectedReviewCount, StringFormat='Caution: {0} Review item(s) selected. Verify shared components or registry paths before deleting.'}"
+                           FontFamily="{StaticResource BcuFontText}"
+                           FontSize="13"
+                           FontWeight="SemiBold"
+                           Foreground="{DynamicResource BcuStatusCautionFgBrush}"
+                           TextWrapping="Wrap" />
+            </StackPanel>
+        </Border>
+
+        <!-- Rung 3: Danger Zone + System-2 Acknowledgment Gate for Risky Items -->
+        <Border Grid.Row="5"
+                Margin="0,10,0,0"
+                Padding="14,10"
+                CornerRadius="{StaticResource BcuCardCornerRadius}"
+                Background="{DynamicResource BcuStatusDangerBgBrush}"
+                BorderBrush="{DynamicResource BcuStatusDangerBorderBrush}"
+                BorderThickness="1"
+                Visibility="{Binding HasSelectedRisky, Converter={StaticResource BoolToVis}}">
+            <StackPanel>
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                    <ui:SymbolIcon Symbol="ErrorCircle24" FontSize="16" Foreground="{DynamicResource BcuStatusDangerFgBrush}" Margin="0,0,8,0" />
+                    <TextBlock Text="{Binding SelectedRiskyCount, StringFormat='Danger Zone — {0} Risky item(s) selected'}"
+                               FontFamily="{StaticResource BcuFontText}"
+                               FontSize="13"
+                               FontWeight="SemiBold"
+                               Foreground="{DynamicResource BcuStatusDangerFgBrush}" />
+                </StackPanel>
+                <CheckBox IsChecked="{Binding RiskyAcknowledged, Mode=TwoWay}"
+                          BorderBrush="{DynamicResource BcuBorderControlBrush}"
+                          Foreground="{DynamicResource BcuTextPrimaryBrush}"
+                          Content="I understand deleting Risky files or registry keys cannot be undone without a System Restore Point." />
+            </StackPanel>
+        </Border>
+
+        <!-- Layer 3: Sticky Cleanup Staging Bar -->
+        <Border Grid.Row="6"
+                Height="56"
+                Margin="0,10,0,0"
+                Padding="16,0"
+                CornerRadius="{StaticResource BcuCardCornerRadius}"
+                Background="{DynamicResource BcuSurfaceElevatedBrush}"
+                BorderBrush="{DynamicResource BcuBorderElevatedBrush}"
                 BorderThickness="1"
                 Visibility="{Binding SelectedCount, Converter={StaticResource CountToVis}}">
-            <DockPanel>
+            <DockPanel VerticalAlignment="Center">
                 <TextBlock DockPanel.Dock="Left"
-                           Text="{Binding SelectedCount, StringFormat='{}{0} leftover item(s) selected for permanent deletion'}"
-                           FontSize="13" FontWeight="SemiBold" VerticalAlignment="Center" />
+                           Text="{Binding SelectedCount, StringFormat='{}{0} leftover item(s) staged for permanent deletion'}"
+                           FontFamily="{StaticResource BcuFontText}"
+                           FontSize="13"
+                           FontWeight="SemiBold"
+                           Foreground="{DynamicResource BcuTextPrimaryBrush}"
+                           Typography.NumeralAlignment="Tabular"
+                           VerticalAlignment="Center" />
 
                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" HorizontalAlignment="Right">
-                    <ui:Button Content="Clear"
+                    <ui:Button Content="Keep Items"
                                Command="{Binding ClearSelectionCommand}"
                                Margin="0,0,8,0" />
-                    <ui:Button Content="Delete Selected"
-                               Appearance="Danger"
-                               Icon="{ui:SymbolIcon Delete24}"
-                               Command="{Binding DeleteSelectedCommand}" />
+                    <Button Content="Delete Permanently"
+                            Background="{DynamicResource BcuDangerFillBrush}"
+                            Foreground="{DynamicResource BcuTextOnDangerBrush}"
+                            BorderThickness="0"
+                            Padding="16,8"
+                            FontFamily="{StaticResource BcuFontText}"
+                            FontSize="13"
+                            FontWeight="SemiBold"
+                            Cursor="Hand"
+                            IsEnabled="{Binding CanDeleteSelected}"
+                            Command="{Binding DeleteSelectedCommand}" />
                 </StackPanel>
             </DockPanel>
         </Border>

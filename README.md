@@ -1,8 +1,8 @@
 <div align="center">
 
-# Bulk Crap Uninstaller — Modern Fluent UI
+# ZeroTrace
 
-**A modern Windows 11 Fluent Design (WPF) interface built on top of the battle-tested [Bulk Crap Uninstaller](https://github.com/BCUninstaller/Bulk-Crap-Uninstaller) engine.**
+**Modern Windows 11 Uninstaller powered by the battle-tested [Bulk Crap Uninstaller](https://github.com/BCUninstaller/Bulk-Crap-Uninstaller) engine.**
 
 Remove large batches of unwanted applications, clean leftover files & registry entries, and manage Windows startup items — now with a fast, clean, Mica-styled Dark & Light UI.
 
@@ -12,7 +12,7 @@ Remove large batches of unwanted applications, clean leftover files & registry e
 [![Platform](https://img.shields.io/badge/OS-Windows%2010%20%2F%2011-0078D6?style=for-the-badge&logo=windows11&logoColor=white)](#system-requirements)
 [![License](https://img.shields.io/badge/License-Apache%202.0-10B981?style=for-the-badge)](Licence.txt)
 
-[Website](https://shambhoo-narwaria.github.io/Uninstaller/) • [Download](#download) • [Features](#key-features) • [Modern UI vs Classic](#whats-new-in-the-modern-ui) • [Architecture](#architecture) • [Build & Run](#build--run) • [Credits](#credits--license)
+[Website](https://shambhoo-narwaria.github.io/Uninstaller/) • [Download](#download) • [Features](#key-features) • [ZeroTrace vs Classic BCU](#zerotrace-vs-classic-bcu) • [Architecture](#architecture) • [Build & Run](#build--run) • [Credits](#credits--license)
 
 </div>
 
@@ -32,9 +32,9 @@ Remove large batches of unwanted applications, clean leftover files & registry e
 
 ---
 
-## What's New in the Modern UI
+## ZeroTrace vs. Classic BCU
 
-| Area | Classic WinForms UI | Modern Fluent UI (`BCUninstaller.Modern`) |
+| Area | Classic WinForms UI | ZeroTrace (`ZeroTrace.exe`) |
 | :--- | :--- | :--- |
 | **Framework** | Windows Forms + GDI+ | WPF + [WPF-UI](https://github.com/lepoco/wpfui) (Fluent Design) + MVVM |
 | **Appearance** | Legacy Win32 dialogs & custom paint | Native Windows 11 Mica, crisp typography, high-DPI ready |
@@ -110,8 +110,8 @@ source/
 
 Download the latest release directly from the **[Releases page](https://github.com/shambhoo-narwaria/Uninstaller/releases/latest)**:
 
-- **Single-File Installer (Recommended):** Download **`uninstaller.exe`** and run it to install Bulk Crap Uninstaller Modern UI + all helper tools + Start Menu shortcut automatically.
-- **Portable Archive:** Download `BCUninstaller-Modern-vX.Y.Z-win-x64.zip`, extract it anywhere, and run `BCUninstaller.Modern.exe`.
+- **Single-File Installer (Recommended):** Download **`uninstaller.exe`** and run it to install ZeroTrace + all helper tools + Start Menu shortcut automatically.
+- **Portable Archive:** Download `ZeroTrace-vX.Y.Z-win-x64.zip`, extract it anywhere, and run `ZeroTrace.exe`.
 
 *(Requires [.NET 8.0 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/8.0).)*
 
@@ -149,7 +149,7 @@ dotnet restore source\BulkCrapUninstaller.ModernUI\BulkCrapUninstaller.ModernUI.
 ### 3. Run
 Launch the compiled binary from:
 ```text
-bin\Debug\BCUninstaller.Modern.exe      (or bin\Release\BCUninstaller.Modern.exe)
+bin\Debug\ZeroTrace.exe      (or bin\Release\ZeroTrace.exe)
 ```
 
 > [!TIP]

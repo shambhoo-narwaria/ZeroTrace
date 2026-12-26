@@ -3,6 +3,7 @@ using System.ComponentModel;
 using System.IO;
 using System.Windows;
 using BulkCrapUninstaller.ModernUI.Models;
+using BulkCrapUninstaller.ModernUI.Services;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using UninstallTools;
@@ -28,6 +29,24 @@ public sealed partial class LeftoversViewModel : ObservableObject
     private int _selectedCount;
 
     [ObservableProperty]
+    private int _selectedReviewCount;
+
+    [ObservableProperty]
+    private int _selectedRiskyCount;
+
+    [ObservableProperty]
+    private bool _hasSelectedReview;
+
+    [ObservableProperty]
+    private bool _hasSelectedRisky;
+
+    [ObservableProperty]
+    private bool _riskyAcknowledged;
+
+    [ObservableProperty]
+    private bool _canDeleteSelected;
+
+    [ObservableProperty]
     private string _confidenceFilter = "All";
 
     [ObservableProperty]
@@ -46,6 +65,8 @@ public sealed partial class LeftoversViewModel : ObservableObject
         App.Settings.Save();
     }
 
+    partial void OnRiskyAcknowledgedChanged(bool value) => UpdateDeleteGate();
+
     [RelayCommand]
     private void SetConfidenceFilter(string filter) => ConfidenceFilter = filter;
 
@@ -57,6 +78,7 @@ public sealed partial class LeftoversViewModel : ObservableObject
 
         IsScanning = true;
         StatusMessage = "Scanning Program Files for orphaned folders...";
+        AppLogger.Info("Leftovers", "Starting Program Files orphan scan");
         ClearItems();
 
         try
@@ -67,10 +89,12 @@ public sealed partial class LeftoversViewModel : ObservableObject
             PopulateResults(results);
             StatusMessage = results.Count == 0
                 ? "No orphaned Program Files leftovers found."
-                : $"Found {results.Count} potential leftover item(s). High-confidence items are pre-selected.";
+                : $"Found {results.Count} potential leftover item(s). Very Safe and Safe items are pre-selected.";
+            AppLogger.Info("Leftovers", $"Program Files orphan scan found {results.Count} items");
         }
         catch (Exception ex)
         {
+            AppLogger.Error("Leftovers", "Program Files orphan scan failed", ex);
             StatusMessage = $"Scan error: {ex.Message}";
         }
         finally
@@ -86,6 +110,7 @@ public sealed partial class LeftoversViewModel : ObservableObject
 
         IsScanning = true;
         StatusMessage = $"Scanning leftovers for {uninstalledApps.Count} uninstalled app(s)...";
+        AppLogger.Info("Leftovers", $"Starting post-uninstall leftover scan for {uninstalledApps.Count} app(s)");
         ClearItems();
 
         try
@@ -104,9 +129,11 @@ public sealed partial class LeftoversViewModel : ObservableObject
             StatusMessage = results.Count == 0
                 ? "Clean! No leftovers were detected."
                 : $"Found {results.Count} leftover item(s). Review carefully before deleting.";
+            AppLogger.Info("Leftovers", $"Post-uninstall scan found {results.Count} items");
         }
         catch (Exception ex)
         {
+            AppLogger.Error("Leftovers", "Post-uninstall leftover scan failed", ex);
             StatusMessage = $"Leftover scan failed: {ex.Message}";
         }
         finally
@@ -120,7 +147,7 @@ public sealed partial class LeftoversViewModel : ObservableObject
     {
         foreach (var item in _allItems)
             item.IsSelected = item.Confidence is ConfidenceLevel.VeryGood or ConfidenceLevel.Good;
-        UpdateSelectedCount();
+        UpdateSelectedStats();
     }
 
     [RelayCommand]
@@ -128,7 +155,7 @@ public sealed partial class LeftoversViewModel : ObservableObject
     {
         foreach (var item in _allItems)
             item.IsSelected = false;
-        UpdateSelectedCount();
+        UpdateSelectedStats();
     }
 
     [RelayCommand]
@@ -144,6 +171,9 @@ public sealed partial class LeftoversViewModel : ObservableObject
     [RelayCommand]
     private async Task DeleteSelectedAsync()
     {
+        if (!CanDeleteSelected)
+            return;
+
         var selected = _allItems.Where(x => x.IsSelected).ToList();
         if (selected.Count == 0)
             return;
@@ -153,7 +183,7 @@ public sealed partial class LeftoversViewModel : ObservableObject
             : string.Empty;
 
         var confirm = MessageBox.Show(
-            $"Permanently delete {selected.Count} selected leftover item(s)?{backupNote}\n\nPlease make sure you reviewed any 'Review' or 'Risky' items.",
+            $"Permanently delete {selected.Count} selected leftover item(s)?{backupNote}",
             "Confirm Leftover Cleanup",
             MessageBoxButton.YesNo,
             MessageBoxImage.Warning);
@@ -210,11 +240,12 @@ public sealed partial class LeftoversViewModel : ObservableObject
             Items.Remove(r);
         }
 
-        UpdateSelectedCount();
+        UpdateSelectedStats();
         var backupSummary = backupDir is not null ? $" Backup saved to {backupDir}." : string.Empty;
         StatusMessage = failed == 0
             ? $"Deleted {deleted} leftover item(s) successfully.{backupSummary}"
             : $"Deleted {deleted} item(s); {failed} could not be removed.{backupSummary}";
+        AppLogger.Info("Leftovers", $"Cleanup complete: {deleted} deleted, {failed} failed");
         IsScanning = false;
     }
 
@@ -227,7 +258,7 @@ public sealed partial class LeftoversViewModel : ObservableObject
             _allItems.Add(vm);
         }
         ApplyFilter();
-        UpdateSelectedCount();
+        UpdateSelectedStats();
     }
 
     private void ApplyFilter()
@@ -253,17 +284,33 @@ public sealed partial class LeftoversViewModel : ObservableObject
             old.PropertyChanged -= Item_PropertyChanged;
         _allItems.Clear();
         Items.Clear();
-        UpdateSelectedCount();
+        UpdateSelectedStats();
     }
 
     private void Item_PropertyChanged(object? sender, PropertyChangedEventArgs e)
     {
         if (e.PropertyName == nameof(JunkItemViewModel.IsSelected))
-            UpdateSelectedCount();
+            UpdateSelectedStats();
     }
 
-    private void UpdateSelectedCount()
+    private void UpdateSelectedStats()
     {
-        SelectedCount = _allItems.Count(x => x.IsSelected);
+        var selected = _allItems.Where(x => x.IsSelected).ToList();
+        SelectedCount = selected.Count;
+        SelectedReviewCount = selected.Count(x => x.Confidence == ConfidenceLevel.Questionable);
+        var nextRiskyCount = selected.Count(x => x.Confidence == ConfidenceLevel.Bad);
+
+        if (nextRiskyCount != SelectedRiskyCount)
+            RiskyAcknowledged = false;
+
+        SelectedRiskyCount = nextRiskyCount;
+        HasSelectedReview = SelectedReviewCount > 0;
+        HasSelectedRisky = SelectedRiskyCount > 0;
+        UpdateDeleteGate();
+    }
+
+    private void UpdateDeleteGate()
+    {
+        CanDeleteSelected = SelectedCount > 0 && (!HasSelectedRisky || RiskyAcknowledged);
     }
 }

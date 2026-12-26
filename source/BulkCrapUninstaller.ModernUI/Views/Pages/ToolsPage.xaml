@@ -4,13 +4,16 @@
              xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml">
 
     <ScrollViewer VerticalScrollBarVisibility="Auto">
-        <StackPanel Margin="24,18,24,28" MaxWidth="920" HorizontalAlignment="Left">
-            <TextBlock Text="Power Tools" FontSize="24" FontWeight="SemiBold" />
-            <TextBlock Text="Advanced uninstallation utilities, Windows maintenance tools, and backups"
-                       FontSize="13" Opacity="0.65" Margin="0,2,0,18" />
+        <StackPanel Margin="20,16,20,28" MaxWidth="920" HorizontalAlignment="Left">
+            <TextBlock Text="Power Tools" Style="{StaticResource BcuPageTitleStyle}" />
+            <TextBlock Text="Advanced uninstallation utilities, Windows maintenance tools, and diagnostics"
+                       FontFamily="{StaticResource BcuFontText}"
+                       FontSize="13"
+                       Foreground="{DynamicResource BcuTextSecondaryBrush}"
+                       Margin="0,2,0,18" />
 
             <!-- Uninstaller Utilities -->
-            <TextBlock Text="Uninstaller Utilities" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,10" />
+            <TextBlock Text="Uninstaller Utilities" Style="{StaticResource BcuSectionTitleStyle}" Margin="0,0,0,10" />
             <UniformGrid Columns="2" Margin="0,0,0,18">
                 <ui:CardAction Icon="{ui:SymbolIcon FolderProhibited24}"
                                Click="UninstallFromFolder_Click"

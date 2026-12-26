@@ -7,27 +7,35 @@
                  Height="560"
                  MinWidth="560"
                  MinHeight="440"
-                 Background="{DynamicResource AppCanvasBrush}"
-                 Foreground="{DynamicResource AppTextPrimaryBrush}"
+                 Background="{DynamicResource BcuSurfaceCanvasBrush}"
+                 Foreground="{DynamicResource BcuTextPrimaryBrush}"
+                 FontFamily="{StaticResource BcuFontText}"
+                 TextOptions.TextFormattingMode="Display"
+                 TextOptions.TextRenderingMode="Auto"
                  WindowStartupLocation="CenterOwner"
                  WindowBackdropType="None"
                  WindowCornerPreference="Round"
                  ExtendsContentIntoTitleBar="True"
                  Loaded="Window_OnLoaded"
                  Closing="Window_OnClosing">
-    <Grid>
+    <Grid Background="{DynamicResource BcuSurfaceCanvasBrush}">
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
-        <ui:TitleBar Grid.Row="0"
-                     Title="Bulk Uninstall Queue"
-                     Height="40"
-                     ShowMinimize="False"
-                     ShowMaximize="False" />
+        <Border Grid.Row="0"
+                Background="{DynamicResource BcuSurfaceChromeBrush}"
+                BorderBrush="{DynamicResource BcuBorderHairlineBrush}"
+                BorderThickness="0,0,0,1">
+            <ui:TitleBar Grid.Row="0"
+                         Title="Bulk Uninstall Queue"
+                         Height="40"
+                         ShowMinimize="False"
+                         ShowMaximize="False" />
+        </Border>
 
-        <Grid Grid.Row="1" Margin="20,10,20,20">
+        <Grid Grid.Row="1" Margin="20,14,20,20">
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto" />
                 <RowDefinition Height="Auto" />
@@ -37,62 +45,67 @@
                 <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
 
-            <!-- Simulation Banner -->
+            <!-- Rung 0: Precision Indigo Dry-Run Simulation Banner -->
             <Border x:Name="DryRunBanner"
                     Grid.Row="0"
-                    Background="#29F59E0B"
-                    BorderBrush="#F59E0B"
+                    Background="{DynamicResource BcuInfoSoftBgBrush}"
+                    BorderBrush="{DynamicResource BcuInfoSoftBorderBrush}"
                     BorderThickness="1"
-                    CornerRadius="8"
+                    CornerRadius="{StaticResource BcuCardCornerRadius}"
                     Padding="12,8"
                     Margin="0,0,0,10"
                     Visibility="Collapsed">
                 <StackPanel Orientation="Horizontal">
-                    <ui:SymbolIcon Symbol="Beaker24" Foreground="#F59E0B" FontSize="16" Margin="0,0,8,0" />
-                    <TextBlock Text="DRY-RUN SIMULATION MODE — No software will actually be uninstalled."
-                               FontSize="12" FontWeight="SemiBold" Foreground="#F59E0B" VerticalAlignment="Center" />
+                    <ui:SymbolIcon Symbol="Beaker24" Foreground="{DynamicResource BcuInfoPrimaryBrush}" FontSize="16" Margin="0,0,8,0" />
+                    <TextBlock Text="Simulation Active — No files, applications, or registry keys will be modified."
+                               FontFamily="{StaticResource BcuFontText}"
+                               FontSize="13"
+                               FontWeight="SemiBold"
+                               Foreground="{DynamicResource BcuInfoPrimaryBrush}"
+                               VerticalAlignment="Center" />
                 </StackPanel>
             </Border>
 
             <!-- Pre-run Safety Options -->
             <Border x:Name="OptionsBar"
                     Grid.Row="1"
-                    Background="{DynamicResource AppCardBrush}"
-                    BorderBrush="{DynamicResource AppBorderBrush}"
+                    Background="{DynamicResource BcuSurfaceCardBrush}"
+                    BorderBrush="{DynamicResource BcuBorderHairlineBrush}"
                     BorderThickness="1"
-                    CornerRadius="8"
+                    CornerRadius="{StaticResource BcuCardCornerRadius}"
                     Padding="12,8"
                     Margin="0,0,0,12">
                 <WrapPanel Orientation="Horizontal" VerticalAlignment="Center">
                     <CheckBox x:Name="RestorePointCheck"
                               Content="Create System Restore Point first"
+                              BorderBrush="{DynamicResource BcuBorderControlBrush}"
                               Margin="0,0,18,0" />
                     <CheckBox x:Name="QuietModeCheck"
                               Content="Prefer Quiet / Silent uninstall"
+                              BorderBrush="{DynamicResource BcuBorderControlBrush}"
                               Margin="0,0,18,0" />
                     <CheckBox x:Name="IgnoreProtectionCheck"
-                              Content="Ignore app protection" />
+                              Content="Ignore app protection"
+                              BorderBrush="{DynamicResource BcuBorderControlBrush}" />
                 </WrapPanel>
             </Border>
 
             <!-- Summary -->
             <DockPanel Grid.Row="2" Margin="0,0,0,8">
                 <TextBlock x:Name="StatusHeadline"
-                           Text="Ready to start uninstall queue"
-                           FontSize="16"
-                           FontWeight="SemiBold"
+                           Text="Review queue before starting"
+                           Style="{StaticResource BcuSectionTitleStyle}"
                            DockPanel.Dock="Left" />
                 <TextBlock x:Name="ProgressSummary"
-                           Text="0 / 0 completed"
-                           FontSize="13"
-                           Opacity="0.7"
+                           Text="0 / 0 ready"
+                           Style="{StaticResource BcuTextNumericStyle}"
                            HorizontalAlignment="Right"
                            VerticalAlignment="Center" />
             </DockPanel>
 
             <ProgressBar x:Name="OverallProgress"
                          Grid.Row="3"
-                         Height="8"
+                         Height="6"
                          Minimum="0"
                          Maximum="100"
                          Value="0"
@@ -100,10 +113,11 @@
 
             <!-- Queue List -->
             <Border Grid.Row="4"
-                    Background="{DynamicResource AppCardBrush}"
-                    BorderBrush="{DynamicResource AppBorderBrush}"
+                    Background="{DynamicResource BcuSurfaceCardBrush}"
+                    BorderBrush="{DynamicResource BcuBorderHairlineBrush}"
                     BorderThickness="1"
-                    CornerRadius="8">
+                    CornerRadius="{StaticResource BcuCardCornerRadius}"
+                    ClipToBounds="True">
                 <ListView x:Name="QueueList"
                           Background="Transparent"
                           BorderThickness="0"
@@ -112,6 +126,8 @@
                         <Style TargetType="ListViewItem">
                             <Setter Property="HorizontalContentAlignment" Value="Stretch" />
                             <Setter Property="Padding" Value="12,8" />
+                            <Setter Property="BorderBrush" Value="{DynamicResource BcuBorderDividerBrush}" />
+                            <Setter Property="BorderThickness" Value="0,0,0,1" />
                         </Style>
                     </ListView.ItemContainerStyle>
                     <ListView.ItemTemplate>
@@ -125,17 +141,22 @@
 
                                 <TextBlock Grid.Column="0"
                                            Text="{Binding DisplayName}"
-                                           FontWeight="Medium"
+                                           FontFamily="{StaticResource BcuFontText}"
+                                           FontSize="13"
+                                           FontWeight="SemiBold"
+                                           Foreground="{DynamicResource BcuTextPrimaryBrush}"
                                            TextTrimming="CharacterEllipsis"
                                            VerticalAlignment="Center" />
 
                                 <Border Grid.Column="1"
-                                        Background="{DynamicResource SubtleFillColorSecondaryBrush}"
-                                        CornerRadius="6"
+                                        Background="{DynamicResource BcuAccentSoftBgBrush}"
+                                        BorderBrush="{DynamicResource BcuAccentSoftBorderBrush}"
+                                        BorderThickness="1"
+                                        CornerRadius="{StaticResource BcuBadgeCornerRadius}"
                                         Padding="8,2"
                                         HorizontalAlignment="Center"
                                         VerticalAlignment="Center">
-                                    <TextBlock Text="{Binding ModeText}" FontSize="11" />
+                                    <TextBlock Text="{Binding ModeText}" FontFamily="{StaticResource BcuFontSmall}" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource BcuAccentPrimaryBrush}" />
                                 </Border>
 
                                 <StackPanel Grid.Column="2" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
@@ -143,7 +164,9 @@
                                              Fill="{Binding Status, Converter={StaticResource StatusToBrush}}"
                                              Margin="0,0,6,0" />
                                     <TextBlock Text="{Binding StatusText}"
+                                               FontFamily="{StaticResource BcuFontSmall}"
                                                FontSize="12"
+                                               Foreground="{DynamicResource BcuTextSecondaryBrush}"
                                                TextTrimming="CharacterEllipsis"
                                                MaxWidth="170" />
                                 </StackPanel>
@@ -153,30 +176,36 @@
                 </ListView>
             </Border>
 
-            <!-- Footer Actions -->
+            <!-- Footer: Safe-exit left, Destructive / Simulation right -->
             <DockPanel Grid.Row="5" Margin="0,14,0,0">
                 <CheckBox x:Name="ScanLeftoversCheck"
                           DockPanel.Dock="Left"
-                          Content="Scan for leftover files &amp; registry entries when done"
+                          Content="Scan leftovers when done"
+                          BorderBrush="{DynamicResource BcuBorderControlBrush}"
                           IsChecked="True"
                           VerticalAlignment="Center" />
 
                 <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" HorizontalAlignment="Right">
-                    <ui:Button x:Name="StartButton"
-                               Content="Start Queue"
-                               Appearance="Primary"
-                               Icon="{ui:SymbolIcon Play24}"
-                               Click="StartButton_Click"
+                    <ui:Button x:Name="CloseButton"
+                               Content="Keep Apps"
+                               Click="CloseButton_Click"
                                Margin="0,0,8,0" />
                     <ui:Button x:Name="AbortButton"
                                Content="Abort"
-                               Appearance="Danger"
                                IsEnabled="False"
                                Click="AbortButton_Click"
                                Margin="0,0,8,0" />
-                    <ui:Button x:Name="CloseButton"
-                               Content="Close"
-                               Click="CloseButton_Click" />
+                    <Button x:Name="StartButton"
+                            Content="Uninstall Apps"
+                            Background="{DynamicResource BcuDangerFillBrush}"
+                            Foreground="{DynamicResource BcuTextOnDangerBrush}"
+                            BorderThickness="0"
+                            Padding="16,8"
+                            FontFamily="{StaticResource BcuFontText}"
+                            FontSize="13"
+                            FontWeight="SemiBold"
+                            Cursor="Hand"
+                            Click="StartButton_Click" />
                 </StackPanel>
             </DockPanel>
         </Grid>

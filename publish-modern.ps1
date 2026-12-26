@@ -80,7 +80,7 @@ foreach ($extra in @("Licence.txt", "NOTICE", "PrivacyPolicy.txt", "source\es.ex
 # Clean debug symbols and temporary files from release package
 Get-ChildItem -Path $stageDir -Recurse -Include *.pdb, InfoCache.xml | Remove-Item -Force -ErrorAction SilentlyContinue
 
-$zipName = "BCUninstaller-Modern-v$Version-win-$Platform.zip"
+$zipName = "ZeroTrace-v$Version-win-$Platform.zip"
 $zipPath = Join-Path $releasesDir $zipName
 if (Test-Path $zipPath) { Remove-Item $zipPath -Force }
 

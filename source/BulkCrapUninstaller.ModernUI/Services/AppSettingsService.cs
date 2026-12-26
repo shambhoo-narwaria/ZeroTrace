@@ -6,6 +6,7 @@ namespace BulkCrapUninstaller.ModernUI.Services;
 public sealed class AppSettings
 {
     public bool IsDarkTheme { get; set; } = true;
+    public bool UseCompactDensity { get; set; } = false;
 
     // List visibility
     public bool ShowSystemComponents { get; set; } = false;

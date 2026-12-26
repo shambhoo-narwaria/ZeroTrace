@@ -15,6 +15,19 @@ public sealed partial class SettingsViewModel : ObservableObject
         set { if (App.Settings.Current.IsDarkTheme != value) { _mainVm.SetTheme(value); OnPropertyChanged(); } }
     }
 
+    public bool UseCompactDensity
+    {
+        get => App.Settings.Current.UseCompactDensity;
+        set
+        {
+            if (App.Settings.Current.UseCompactDensity == value) return;
+            App.Settings.Current.UseCompactDensity = value;
+            App.Settings.Save();
+            _mainVm.AppsVm.RefreshDensity();
+            OnPropertyChanged();
+        }
+    }
+
     public bool ShowSystemComponents
     {
         get => App.Settings.Current.ShowSystemComponents;
