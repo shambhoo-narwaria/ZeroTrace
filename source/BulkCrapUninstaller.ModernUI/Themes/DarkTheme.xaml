@@ -1,0 +1,30 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <!-- 1Password-Inspired Security Blue (Dark Mode) -->
+    <SolidColorBrush x:Key="AppCanvasBrush" Color="#111620" />
+    <SolidColorBrush x:Key="AppSidebarBrush" Color="#161C29" />
+    <SolidColorBrush x:Key="AppTitleBarBrush" Color="#131924" />
+    <SolidColorBrush x:Key="AppCardBrush" Color="#1C2333" />
+    <SolidColorBrush x:Key="AppCardElevatedBrush" Color="#222B3E" />
+    <SolidColorBrush x:Key="AppCardHoverBrush" Color="#263147" />
+    <SolidColorBrush x:Key="AppBorderBrush" Color="#2A354D" />
+
+    <SolidColorBrush x:Key="AppTextPrimaryBrush" Color="#F0F4FA" />
+    <SolidColorBrush x:Key="AppTextSecondaryBrush" Color="#94A3BC" />
+
+    <SolidColorBrush x:Key="AppAccentBrush" Color="#3B66BC" />
+    <SolidColorBrush x:Key="AppAccentBrightBrush" Color="#5683DB" />
+    <SolidColorBrush x:Key="AppAccentSoftBrush" Color="#2B3B66BC" />
+
+    <SolidColorBrush x:Key="AppCyanBrush" Color="#2EC2E6" />
+    <SolidColorBrush x:Key="AppCyanSoftBrush" Color="#222EC2E6" />
+
+    <SolidColorBrush x:Key="AppSuccessBrush" Color="#27AE60" />
+    <SolidColorBrush x:Key="AppSuccessSoftBrush" Color="#2227AE60" />
+
+    <SolidColorBrush x:Key="AppWarningBrush" Color="#F5A623" />
+    <SolidColorBrush x:Key="AppWarningSoftBrush" Color="#24F5A623" />
+
+    <SolidColorBrush x:Key="AppDangerBrush" Color="#E74C3C" />
+    <SolidColorBrush x:Key="AppDangerSoftBrush" Color="#24E74C3C" />
+</ResourceDictionary>

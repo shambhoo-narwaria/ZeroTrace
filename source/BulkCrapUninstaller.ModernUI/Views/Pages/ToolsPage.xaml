@@ -1,0 +1,122 @@
+<UserControl x:Class="BulkCrapUninstaller.ModernUI.Views.Pages.ToolsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="24,18,24,28" MaxWidth="920" HorizontalAlignment="Left">
+            <TextBlock Text="Power Tools" FontSize="24" FontWeight="SemiBold" />
+            <TextBlock Text="Advanced uninstallation utilities, Windows maintenance tools, and backups"
+                       FontSize="13" Opacity="0.65" Margin="0,2,0,18" />
+
+            <!-- Uninstaller Utilities -->
+            <TextBlock Text="Uninstaller Utilities" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,10" />
+            <UniformGrid Columns="2" Margin="0,0,0,18">
+                <ui:CardAction Icon="{ui:SymbolIcon FolderProhibited24}"
+                               Click="UninstallFromFolder_Click"
+                               Margin="0,0,10,10">
+                    <StackPanel>
+                        <TextBlock Text="Uninstall from Folder" FontWeight="SemiBold" FontSize="14" />
+                        <TextBlock Text="Select any folder to detect and remove portable or unregistered apps"
+                                   FontSize="12" Opacity="0.65" TextWrapping="Wrap" Margin="0,2,0,0" />
+                    </StackPanel>
+                </ui:CardAction>
+
+                <ui:CardAction Icon="{ui:SymbolIcon Broom24}"
+                               Click="ScanOrphans_Click"
+                               Margin="0,0,0,10">
+                    <StackPanel>
+                        <TextBlock Text="Program Files Orphan Scan" FontWeight="SemiBold" FontSize="14" />
+                        <TextBlock Text="Find leftover folders from apps that were removed long ago"
+                                   FontSize="12" Opacity="0.65" TextWrapping="Wrap" Margin="0,2,0,0" />
+                    </StackPanel>
+                </ui:CardAction>
+
+                <ui:CardAction Icon="{ui:SymbolIcon History24}"
+                               Click="CreateRestorePoint_Click"
+                               Margin="0,0,10,0">
+                    <StackPanel>
+                        <TextBlock Text="Create System Restore Point" FontWeight="SemiBold" FontSize="14" />
+                        <TextBlock Text="Snapshot your Windows system state right now before making changes"
+                                   FontSize="12" Opacity="0.65" TextWrapping="Wrap" Margin="0,2,0,0" />
+                    </StackPanel>
+                </ui:CardAction>
+
+                <ui:CardAction Icon="{ui:SymbolIcon FolderOpen24}"
+                               Click="OpenBackups_Click">
+                    <StackPanel>
+                        <TextBlock Text="Open Backups Folder" FontWeight="SemiBold" FontSize="14" />
+                        <TextBlock Text="Inspect registry &amp; leftover backups saved by BCUninstaller"
+                                   FontSize="12" Opacity="0.65" TextWrapping="Wrap" Margin="0,2,0,0" />
+                    </StackPanel>
+                </ui:CardAction>
+            </UniformGrid>
+
+            <!-- Windows System Tools -->
+            <TextBlock Text="Windows System Tools" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,10" />
+            <UniformGrid Columns="2" Margin="0,0,0,18">
+                <ui:CardAction Icon="{ui:SymbolIcon WindowWrench24}"
+                               Click="OpenWindowsFeatures_Click"
+                               Margin="0,0,10,10">
+                    <StackPanel>
+                        <TextBlock Text="Windows Features" FontWeight="SemiBold" FontSize="14" />
+                        <TextBlock Text="Turn optional Windows features on or off (optionalfeatures.exe)"
+                                   FontSize="12" Opacity="0.65" TextWrapping="Wrap" Margin="0,2,0,0" />
+                    </StackPanel>
+                </ui:CardAction>
+
+                <ui:CardAction Icon="{ui:SymbolIcon ArrowUndo24}"
+                               Click="OpenSystemRestore_Click"
+                               Margin="0,0,0,10">
+                    <StackPanel>
+                        <TextBlock Text="System Restore Manager" FontWeight="SemiBold" FontSize="14" />
+                        <TextBlock Text="Restore Windows to a previous restore point (rstrui.exe)"
+                                   FontSize="12" Opacity="0.65" TextWrapping="Wrap" Margin="0,2,0,0" />
+                    </StackPanel>
+                </ui:CardAction>
+
+                <ui:CardAction Icon="{ui:SymbolIcon HardDrive24}"
+                               Click="OpenDiskCleanup_Click"
+                               Margin="0,0,10,0">
+                    <StackPanel>
+                        <TextBlock Text="Windows Disk Cleanup" FontWeight="SemiBold" FontSize="14" />
+                        <TextBlock Text="Reclaim space from temporary files and Windows Update cache"
+                                   FontSize="12" Opacity="0.65" TextWrapping="Wrap" Margin="0,2,0,0" />
+                    </StackPanel>
+                </ui:CardAction>
+
+                <ui:CardAction Icon="{ui:SymbolIcon StoreMicrosoft24}"
+                               Click="OpenMicrosoftStore_Click">
+                    <StackPanel>
+                        <TextBlock Text="Microsoft Store" FontWeight="SemiBold" FontSize="14" />
+                        <TextBlock Text="Open Microsoft Store to manage or reinstall Store apps"
+                                   FontSize="12" Opacity="0.65" TextWrapping="Wrap" Margin="0,2,0,0" />
+                    </StackPanel>
+                </ui:CardAction>
+            </UniformGrid>
+
+            <!-- Compatibility & Diagnostics -->
+            <TextBlock Text="Compatibility &amp; Diagnostics" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,10" />
+            <UniformGrid Columns="2">
+                <ui:CardAction Icon="{ui:SymbolIcon WindowApps24}"
+                               Click="LaunchClassicBcu_Click"
+                               Margin="0,0,10,0">
+                    <StackPanel>
+                        <TextBlock Text="Launch Classic BCUninstaller (WinForms)" FontWeight="SemiBold" FontSize="14" />
+                        <TextBlock Text="Open the original WinForms interface (BCUninstaller.exe) if built"
+                                   FontSize="12" Opacity="0.65" TextWrapping="Wrap" Margin="0,2,0,0" />
+                    </StackPanel>
+                </ui:CardAction>
+
+                <ui:CardAction Icon="{ui:SymbolIcon DocumentText24}"
+                               Click="OpenLogs_Click">
+                    <StackPanel>
+                        <TextBlock Text="Open Application Logs" FontWeight="SemiBold" FontSize="14" />
+                        <TextBlock Text="View end-to-end diagnostic logs saved in source\BulkCrapUninstaller.ModernUI\logs"
+                                   FontSize="12" Opacity="0.65" TextWrapping="Wrap" Margin="0,2,0,0" />
+                    </StackPanel>
+                </ui:CardAction>
+            </UniformGrid>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

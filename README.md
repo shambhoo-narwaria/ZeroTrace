@@ -1,68 +1,173 @@
-[![Donate](https://img.shields.io/badge/donate-paypal-brightgreen.svg)](http://klocmansoftware.weebly.com/donate.html)
-[![GitHub release](https://img.shields.io/github/release/klocman/Bulk-Crap-Uninstaller.svg)](https://github.com/Klocman/Bulk-Crap-Uninstaller/releases)
-[![license](https://img.shields.io/github/license/klocman/Bulk-Crap-Uninstaller.svg)](https://github.com/Klocman/Bulk-Crap-Uninstaller/blob/master/Licence.txt)
+<div align="center">
 
-### [:warning: Looking for maintainers :warning:](https://github.com/Klocman/Bulk-Crap-Uninstaller/discussions/289)
+# Bulk Crap Uninstaller — Modern Fluent UI
 
-# Bulk Crap Uninstaller
-Bulk Crap Uninstaller (or BCUninstaller) is a free (as in speech) program uninstaller. It excels at removing large amounts of applications with minimal user input. It can clean up leftovers, detect orphaned applications, run uninstallers according to premade lists, and much more! Even though BCU was made with IT pros in mind, it can be used by anyone with a basic understanding of how applications are installed/uninstalled in Windows.
+**A modern Windows 11 Fluent Design (WPF) interface built on top of the battle-tested [Bulk Crap Uninstaller](https://github.com/BCUninstaller/Bulk-Crap-Uninstaller) engine.**
 
-BCU is fully compatible with Windows Store Apps, Steam, Windows Features and has special support for many uninstalling systems (NSIS, InnoSetup, Msiexec, and many other). Check below for a full list of functions.
+Remove large batches of unwanted applications, clean leftover files & registry entries, and manage Windows startup items — now with a fast, clean, Mica-styled Dark & Light UI.
 
-Bulk Crap Uninstaller is licensed under Apache 2.0 open source license, and can be used in both private and commercial settings for free and with no obligations, as long as no conditions of the license are broken.
+[![.NET 8](https://img.shields.io/badge/.NET-8.0-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/download/dotnet/8.0)
+[![WPF Fluent UI](https://img.shields.io/badge/UI-WPF%20%2B%20Fluent%20Design-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/lepoco/wpfui)
+[![Platform](https://img.shields.io/badge/OS-Windows%2010%20%2F%2011-0078D6?style=for-the-badge&logo=windows11&logoColor=white)](#system-requirements)
+[![License](https://img.shields.io/badge/License-Apache%202.0-10B981?style=for-the-badge)](Licence.txt)
 
-[Visit the official homepage](https://www.bcuninstaller.com/) to see the full list of quirks and features!
+[Features](#key-features) • [Modern UI vs Classic](#whats-new-in-the-modern-ui) • [Architecture](#architecture) • [Build & Run](#build--run) • [Contributing](#contributing) • [Credits](#credits--license)
 
-[Read the online documentation](https://htmlpreview.github.io/?https://github.com/Klocman/Bulk-Crap-Uninstaller/blob/master/doc/BCU_manual.html) if you have any questions or issues (the help file included with all releases). If you didn't find an answer to your question, feel free to [open a new issue](https://github.com/Klocman/Bulk-Crap-Uninstaller/issues/new).
+</div>
+
+---
+
+## Key Features
+
+- **Windows 11 Fluent Design** — Native Mica backdrop, rounded corners, clean card-based layout, and instant **Dark / Light Mode** switching.
+- **Full Application Discovery** — Detects Desktop apps (MSI, Inno Setup, NSIS, InstallShield), Microsoft Store (UWP/MSIX) apps, Steam games, Oculus, Chocolatey, Scoop, portable apps, Windows Features, and Windows Updates via BCU's `UninstallTools` engine.
+- **Smart Search, Filtering, Grouping & Inspector** — Filter by *All*, *Desktop*, *Store*, *Large (>250 MB)*, *Quiet Ready*, or *System*; group by *Publisher*, *Source*, or *Architecture*; sort by *Name*, *Size*, *Install Date*, or *Publisher*; inspect install paths, digital certificates, uninstall commands, and personal notes in a slide-in details panel.
+- **Lists & Export** — Import and save `.bcul` uninstall lists, and export visible applications to **JSON**, **XML**, or **CSV**.
+- **Bulk, Quiet & Dry-Run Uninstall Queue** — Multi-select apps with a floating action bar showing total space to reclaim, create a Windows System Restore Point automatically, preview changes in **Dry-Run Simulation Mode**, or run standard/silent uninstalls with live progress and abort support.
+- **Deep Leftover Cleaner** — Automatically scan for leftover files, folders, and registry keys after uninstalling (or run an on-demand *Program Files* orphan scan), filter by safety confidence (`Very Safe`, `Safe`, `Review`, `Risky`), and optionally back up items before deleting.
+- **Startup Manager** — Inspect, search, filter (*All*, *Enabled*, *Disabled*), toggle enable/disable, back up, open locations, or remove Windows startup entries, scheduled tasks, and services.
+- **Power Tools Hub** — Uninstall portable/unregistered apps from any folder, create manual System Restore Points, open Windows Features, System Restore Manager, Disk Cleanup, Microsoft Store, Backups, or launch Classic BCUninstaller.
+- **Full Classic & CLI Compatibility** — The original WinForms app (`BulkCrapUninstaller`) and CLI (`BCU-console`) remain completely untouched in the solution alongside the new Modern UI (`BulkCrapUninstaller.ModernUI`).
+
+---
+
+## What's New in the Modern UI
+
+| Area | Classic WinForms UI | Modern Fluent UI (`BCUninstaller.Modern`) |
+| :--- | :--- | :--- |
+| **Framework** | Windows Forms + GDI+ | WPF + [WPF-UI](https://github.com/lepoco/wpfui) (Fluent Design) + MVVM |
+| **Appearance** | Legacy Win32 dialogs & custom paint | Native Windows 11 Mica, crisp typography, high-DPI ready |
+| **Theme Support** | Partial dark mode overrides | First-class Dark & Light mode with live toggle |
+| **Navigation** | Multi-toolbar & nested menus | Clean sidebar workspace (*Apps*, *Leftovers*, *Startup*, *Power Tools*, *Settings*) |
+| **Bulk Actions** | Toolbar buttons & wizards | Context-aware floating bottom action bar + live queue modal |
+| **Core Engine** | `UninstallTools` | **100% shared `UninstallTools` engine** |
+
+---
+
+## Architecture
+
+The UI redesign keeps BCU's proven detection, uninstallation, and junk-scanning backend completely untouched and decoupled:
+
+```mermaid
+flowchart LR
+    subgraph Frontends
+        M["BulkCrapUninstaller.ModernUI<br/>(WPF + Fluent UI / MVVM)"]
+        C["BulkCrapUninstaller<br/>(Classic WinForms)"]
+        CLI["BCU-console<br/>(CLI / Automation)"]
+    end
+
+    Engine["UninstallTools<br/>(App Discovery, Bulk Uninstall, Junk & Startup)"]
+
+    subgraph Helpers
+        H1["StoreAppHelper"]
+        H2["SteamHelper"]
+        H3["WinUpdateHelper"]
+        H4["UninstallerAutomatizer"]
+        H5["UniversalUninstaller & Others"]
+    end
+
+    M --> Engine
+    C --> Engine
+    CLI --> Engine
+    Engine --> H1
+    Engine --> H2
+    Engine --> H3
+    Engine --> H4
+    Engine --> H5
+```
+
+### Project Layout
+
+```text
+source/
+├── BulkCrapUninstaller.ModernUI/   # New WPF + Fluent Design frontend (BCUninstaller.Modern.exe)
+│   ├── Views/
+│   │   ├── MainWindow.xaml         # FluentWindow shell, Mica backdrop & sidebar navigation
+│   │   ├── Pages/                  # AppsPage, LeftoversPage, StartupPage, ToolsPage, SettingsPage
+│   │   └── Dialogs/                # UninstallProgressWindow (live bulk queue, Restore Point, Dry-Run)
+│   ├── ViewModels/                 # CommunityToolkit.Mvvm view models
+│   ├── Models/                     # App, Queue, Leftover & Startup item wrappers
+│   ├── Services/                   # IconHelper & JSON AppSettingsService
+│   └── Converters/                 # XAML value converters & status/confidence brushes
+├── UninstallTools/                 # Core BCU detection, uninstall & leftover engine (untouched)
+├── BulkCrapUninstaller/            # Original WinForms UI (untouched)
+├── BCU-console/                    # Command-line interface (untouched)
+└── *Helper/                        # Store, Steam, Windows Update, Oculus & Automatizer helpers
+```
+
+---
+
+## System Requirements
+
+- **OS:** Windows 10 (1809+) or Windows 11 *(Windows 11 recommended for native Mica backdrop)*
+- **Runtime:** [.NET 8.0 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/8.0) (not required for self-contained builds)
+- **Permissions:** Administrator privileges recommended for full system-wide uninstallation and leftover cleanup
+
+---
 
 ## Download
-You can get the latest version from the releases page. Alternatively you can download it from one of these hosts:
-- [Download from dAppCDN](https://dappcdn.com/download/utilities/bulk-crap-uninstaller)
-- [Download from SourceForge](https://sourceforge.net/projects/bulk-crap-uninstaller/)
-- [Download from FossHub](https://www.fosshub.com/Bulk-Crap-Uninstaller.html)
 
-#### What are the different variants?
-- Setup - Installs BCU as a normal application. If your system is missing the required .NET runtime, it is automatically installed as well.
-- Portable - Self-contained version that does not require the .NET runtime to run. It includes a runtime which is why the file size is so large.
-- net - Stand-alone portable version that requires the .NET runtime to be installed. Much smaller file size than the full Portable version.
+Download the latest ready-to-run Windows x64 portable package (includes `BCUninstaller.Modern.exe` and all BCU helper tools) directly from the **[Releases page](https://github.com/shambhoo-narwaria/Uninstaller/releases/latest)**:
 
-#### Nightly builds
-If you want to get the latest features and fixes as soon as they are available, you can download a nightly build from the [actions page](https://github.com/Klocman/Bulk-Crap-Uninstaller/actions/workflows/ci.yaml).
+1. Download `BCUninstaller-Modern-vX.Y.Z-win-x64.zip`.
+2. Extract the archive to any folder.
+3. Run `BCUninstaller.Modern.exe` (accept the Administrator prompt for full system access).
 
-## System requirements
-#### BCUninstaller v6
-- Earliest supported OS: Windows 10 (may work on Windows 7)
-- Requirements: .NET 8 desktop runtime (not needed for portable)
+*(Requires [.NET 8.0 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/8.0).)*
 
-To get this version download the latest release from the links below.
+---
 
-_*Note: Since none of the supported systems have x86 versions, v6 releases no longer include an x86 build. If you need one you can still compile it yourself, or you can use the AnyCPU build instead._
+## Build & Run
 
-#### BCUninstaller v5
-- Earliest supported OS: Windows 7 SP1 with all Platform Updates (KB2670838, KB2533623, etc.)
-- Requirements: .NET 6 desktop runtime (not needed for portable)
+### Prerequisites
+- **Visual Studio 2022** with the **.NET desktop development** workload *(required because `UninstallTools` uses a Windows `Scripting` COM reference built via full MSBuild)*
+- **.NET 8.0 SDK**
 
-If you get a DLL error on startup then try running Windows Update. If you get a framework error, install .NET6 either manually or through Windows Update.
+### 1. Clone the Repository
+```powershell
+git clone https://github.com/shambhoo-narwaria/Uninstaller.git
+cd Uninstaller
+```
 
-To get this version download the [latest available 5.x release](https://github.com/Klocman/Bulk-Crap-Uninstaller/releases/tag/v5.9).
+### 2. Build
+**Option A — Visual Studio 2022 (Recommended):**
+1. Open `source/BulkCrapUninstaller.sln`.
+2. Right-click **`BulkCrapUninstaller.ModernUI`** -> **Set as Startup Project**.
+3. Press **F5** (or build the whole solution so all helper executables are placed in `bin/Debug/`).
 
-_*Note: The Portable version does not require the .NET6 runtime to be installed, since it is included (that's why the portable version is so large)._
+**Option B — Command Line (MSBuild):**
+```powershell
+# Restore NuGet packages
+dotnet restore source\BulkCrapUninstaller.ModernUI\BulkCrapUninstaller.ModernUI.csproj
 
-#### BCUninstaller v1 - v4
-- Earliest supported OS: Windows XP (XP support may be dodgy in later releases)
-- Requirements: .Net Framework 4.5 (some versions can run on .Net Framework 3.5 with reduced functionality)
+# Build using Visual Studio 2022 MSBuild
+& "C:\Program Files\Microsoft Visual Studio\2022\Community\MSBuild\Current\Bin\MSBuild.exe" `
+    source\BulkCrapUninstaller.ModernUI\BulkCrapUninstaller.ModernUI.csproj `
+    /p:Configuration=Release /m:1 /nr:false /v:minimal
+```
 
-Make sure you have .Net Framework 4.5 installed with all available updates for your system (it is not installed on XP by default).
+### 3. Run
+Launch the compiled binary from:
+```text
+bin\Debug\BCUninstaller.Modern.exe      (or bin\Release\BCUninstaller.Modern.exe)
+```
 
-To get this version compile the [legacy 4.x branch](https://github.com/Klocman/Bulk-Crap-Uninstaller/tree/legacy-4.x) or download the [latest available 4.x release](https://github.com/Klocman/Bulk-Crap-Uninstaller/releases/tag/v4.16).
+> [!TIP]
+> **Testing Safely:** Always test bulk uninstallation and leftover deletion inside **Windows Sandbox** or a dedicated VM rather than on your primary machine.
 
-## How can I help?
-Please check the [contribution](CONTRIBUTING.md) notes!
+---
 
-## Compiling
-Development is done on Visual Studio 2022. The solution should just load and build without doing anything extra, provided necessary VS features are installed.
-The installer is compiled with InnoSetup v6.4. To make a release you have to first run the `publish.bat` script.
+## Contributing
 
-## Screenshots
-![preview](../gh-pages/assets/1.png)
-![preview](../gh-pages/assets/4.png)
+Contributions, UI polish, bug reports, and feature ideas are welcome!
+1. Fork the repository and create a feature branch (`git checkout -b feature/my-improvement`).
+2. Follow the guidelines in [CONTRIBUTING.md](CONTRIBUTING.md).
+3. Open a Pull Request describing your changes (include screenshots for UI updates).
+
+---
+
+## Credits & License
+
+- **Upstream Project:** Forked from [BCUninstaller/Bulk-Crap-Uninstaller](https://github.com/BCUninstaller/Bulk-Crap-Uninstaller) — originally created by **Marcin Szeniak ([Klocman](https://github.com/Klocman))**.
+- **UI Framework:** Powered by [WPF-UI](https://github.com/lepoco/wpfui) and [CommunityToolkit.Mvvm](https://github.com/CommunityToolkit/dotnet).
+- **License:** Licensed under the **Apache License 2.0** — free for personal and commercial use. See [Licence.txt](Licence.txt) and [NOTICE](NOTICE) for full details.

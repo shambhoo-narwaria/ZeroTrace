@@ -1,0 +1,191 @@
+<UserControl x:Class="BulkCrapUninstaller.ModernUI.Views.Pages.SettingsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="24,18,24,28" MaxWidth="820" HorizontalAlignment="Left">
+            <TextBlock Text="Settings" FontSize="24" FontWeight="SemiBold" />
+            <TextBlock Text="Customize appearance, all BCU detection sources, safety defaults, and caching"
+                       FontSize="13" Opacity="0.65" Margin="0,2,0,18" />
+
+            <!-- Appearance -->
+            <TextBlock Text="Appearance" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,8" />
+            <ui:CardControl Icon="{ui:SymbolIcon DarkTheme24}" Margin="0,0,0,18">
+                <ui:CardControl.Header>
+                    <StackPanel>
+                        <TextBlock Text="Dark Mode" FontWeight="SemiBold" />
+                        <TextBlock Text="Use Windows 11 dark Mica appearance across all views" FontSize="12" Opacity="0.65" />
+                    </StackPanel>
+                </ui:CardControl.Header>
+                <ui:ToggleSwitch IsChecked="{Binding IsDarkTheme, Mode=TwoWay}" />
+            </ui:CardControl>
+
+            <!-- List Visibility -->
+            <TextBlock Text="Application List Visibility" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,8" />
+            <ui:CardControl Icon="{ui:SymbolIcon Shield24}" Margin="0,0,0,8">
+                <ui:CardControl.Header>
+                    <StackPanel>
+                        <TextBlock Text="Show Protected Applications" FontWeight="SemiBold" />
+                        <TextBlock Text="Include apps flagged as protected from accidental removal" FontSize="12" Opacity="0.65" />
+                    </StackPanel>
+                </ui:CardControl.Header>
+                <ui:ToggleSwitch IsChecked="{Binding ShowProtectedApps, Mode=TwoWay}" />
+            </ui:CardControl>
+
+            <ui:CardControl Icon="{ui:SymbolIcon Wrench24}" Margin="0,0,0,8">
+                <ui:CardControl.Header>
+                    <StackPanel>
+                        <TextBlock Text="Show System Components" FontWeight="SemiBold" />
+                        <TextBlock Text="Display hidden Windows &amp; driver system components in the main list" FontSize="12" Opacity="0.65" />
+                    </StackPanel>
+                </ui:CardControl.Header>
+                <ui:ToggleSwitch IsChecked="{Binding ShowSystemComponents, Mode=TwoWay}" />
+            </ui:CardControl>
+
+            <ui:CardControl Icon="{ui:SymbolIcon ArrowSync24}" Margin="0,0,0,18">
+                <ui:CardControl.Header>
+                    <StackPanel>
+                        <TextBlock Text="Show Software Updates" FontWeight="SemiBold" />
+                        <TextBlock Text="Include patches and updates in the main list" FontSize="12" Opacity="0.65" />
+                    </StackPanel>
+                </ui:CardControl.Header>
+                <ui:ToggleSwitch IsChecked="{Binding ShowUpdates, Mode=TwoWay}" />
+            </ui:CardControl>
+
+            <!-- Detection Sources -->
+            <TextBlock Text="Detection Sources (Refresh apps after changing)" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,8" />
+            <ui:CardControl Icon="{ui:SymbolIcon StoreMicrosoft24}" Margin="0,0,0,8">
+                <ui:CardControl.Header>
+                    <StackPanel>
+                        <TextBlock Text="Microsoft Store Apps" FontWeight="SemiBold" />
+                        <TextBlock Text="Detect UWP and MSIX applications installed from Microsoft Store" FontSize="12" Opacity="0.65" />
+                    </StackPanel>
+                </ui:CardControl.Header>
+                <ui:ToggleSwitch IsChecked="{Binding ScanStoreApps, Mode=TwoWay}" />
+            </ui:CardControl>
+
+            <ui:CardControl Icon="{ui:SymbolIcon Games24}" Margin="0,0,0,8">
+                <ui:CardControl.Header>
+                    <StackPanel>
+                        <TextBlock Text="Steam Games" FontWeight="SemiBold" />
+                        <TextBlock Text="Include installed Steam library titles" FontSize="12" Opacity="0.65" />
+                    </StackPanel>
+                </ui:CardControl.Header>
+                <ui:ToggleSwitch IsChecked="{Binding ScanSteamApps, Mode=TwoWay}" />
+            </ui:CardControl>
+
+            <ui:CardControl Icon="{ui:SymbolIcon Box24}" Margin="0,0,0,8">
+                <ui:CardControl.Header>
+                    <StackPanel>
+                        <TextBlock Text="Chocolatey &amp; Scoop Packages" FontWeight="SemiBold" />
+                        <TextBlock Text="Detect CLI-installed Chocolatey packages" FontSize="12" Opacity="0.65" />
+                    </StackPanel>
+                </ui:CardControl.Header>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <CheckBox Content="Chocolatey" IsChecked="{Binding ScanChocolatey, Mode=TwoWay}" Margin="0,0,12,0" />
+                    <CheckBox Content="Scoop" IsChecked="{Binding ScanScoop, Mode=TwoWay}" Margin="0,0,12,0" />
+                    <CheckBox Content="Oculus" IsChecked="{Binding ScanOculus, Mode=TwoWay}" />
+                </StackPanel>
+            </ui:CardControl>
+
+            <ui:CardControl Icon="{ui:SymbolIcon HardDrive24}" Margin="0,0,0,8">
+                <ui:CardControl.Header>
+                    <StackPanel>
+                        <TextBlock Text="Scan Drives for Portable &amp; Unregistered Apps" FontWeight="SemiBold" />
+                        <TextBlock Text="Detect orphaned or portable applications in Program Files folders" FontSize="12" Opacity="0.65" />
+                    </StackPanel>
+                </ui:CardControl.Header>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <CheckBox Content="Include Removable Drives" IsChecked="{Binding AutoDetectScanRemovable, Mode=TwoWay}" Margin="0,0,14,0" />
+                    <ui:ToggleSwitch IsChecked="{Binding ScanDrives, Mode=TwoWay}" />
+                </StackPanel>
+            </ui:CardControl>
+
+            <ui:CardControl Icon="{ui:SymbolIcon WindowWrench24}" Margin="0,0,0,8">
+                <ui:CardControl.Header>
+                    <StackPanel>
+                        <TextBlock Text="Windows Features" FontWeight="SemiBold" />
+                        <TextBlock Text="Include enabled Windows Optional Features (WMI scan)" FontSize="12" Opacity="0.65" />
+                    </StackPanel>
+                </ui:CardControl.Header>
+                <ui:ToggleSwitch IsChecked="{Binding ScanWindowsFeatures, Mode=TwoWay}" />
+            </ui:CardControl>
+
+            <ui:CardControl Icon="{ui:SymbolIcon Window24}" Margin="0,0,0,18">
+                <ui:CardControl.Header>
+                    <StackPanel>
+                        <TextBlock Text="Windows Updates" FontWeight="SemiBold" />
+                        <TextBlock Text="Include Windows KB updates (slower scan)" FontSize="12" Opacity="0.65" />
+                    </StackPanel>
+                </ui:CardControl.Header>
+                <ui:ToggleSwitch IsChecked="{Binding ScanWindowsUpdates, Mode=TwoWay}" />
+            </ui:CardControl>
+
+            <!-- Uninstall Engine & Safety -->
+            <TextBlock Text="Uninstall Engine &amp; Safety" FontSize="14" FontWeight="SemiBold" Margin="0,0,0,8" />
+            <ui:CardControl Icon="{ui:SymbolIcon History24}" Margin="0,0,0,8">
+                <ui:CardControl.Header>
+                    <StackPanel>
+                        <TextBlock Text="Create System Restore Point by Default" FontWeight="SemiBold" />
+                        <TextBlock Text="Pre-check System Restore Point creation in the uninstall queue" FontSize="12" Opacity="0.65" />
+                    </StackPanel>
+                </ui:CardControl.Header>
+                <ui:ToggleSwitch IsChecked="{Binding CreateRestorePointByDefault, Mode=TwoWay}" />
+            </ui:CardControl>
+
+            <ui:CardControl Icon="{ui:SymbolIcon Flash24}" Margin="0,0,0,8">
+                <ui:CardControl.Header>
+                    <StackPanel>
+                        <TextBlock Text="Prefer Quiet Uninstall by Default" FontWeight="SemiBold" />
+                        <TextBlock Text="Use silent uninstallers automatically when available" FontSize="12" Opacity="0.65" />
+                    </StackPanel>
+                </ui:CardControl.Header>
+                <ui:ToggleSwitch IsChecked="{Binding PreferQuietUninstall, Mode=TwoWay}" />
+            </ui:CardControl>
+
+            <ui:CardControl Icon="{ui:SymbolIcon Broom24}" Margin="0,0,0,8">
+                <ui:CardControl.Header>
+                    <StackPanel>
+                        <TextBlock Text="Auto-Scan Leftovers After Uninstall" FontWeight="SemiBold" />
+                        <TextBlock Text="Pre-check leftover cleanup when an uninstall queue finishes" FontSize="12" Opacity="0.65" />
+                    </StackPanel>
+                </ui:CardControl.Header>
+                <ui:ToggleSwitch IsChecked="{Binding AutoScanLeftoversAfterUninstall, Mode=TwoWay}" />
+            </ui:CardControl>
+
+            <ui:CardControl Icon="{ui:SymbolIcon Bot24}" Margin="0,0,0,8">
+                <ui:CardControl.Header>
+                    <StackPanel>
+                        <TextBlock Text="Quiet Automatization" FontWeight="SemiBold" />
+                        <TextBlock Text="Allow BCU's automatizer to handle interactive uninstallers silently" FontSize="12" Opacity="0.65" />
+                    </StackPanel>
+                </ui:CardControl.Header>
+                <ui:ToggleSwitch IsChecked="{Binding UseQuietAutomatization, Mode=TwoWay}" />
+            </ui:CardControl>
+
+            <ui:CardControl Icon="{ui:SymbolIcon DismissCircle24}" Margin="0,0,0,8">
+                <ui:CardControl.Header>
+                    <StackPanel>
+                        <TextBlock Text="Kill Stuck Quiet Uninstallers" FontWeight="SemiBold" />
+                        <TextBlock Text="Automatically terminate quiet uninstallers that hang" FontSize="12" Opacity="0.65" />
+                    </StackPanel>
+                </ui:CardControl.Header>
+                <ui:ToggleSwitch IsChecked="{Binding KillStuckQuietUninstallers, Mode=TwoWay}" />
+            </ui:CardControl>
+
+            <ui:CardControl Icon="{ui:SymbolIcon Database24}">
+                <ui:CardControl.Header>
+                    <StackPanel>
+                        <TextBlock Text="Application Info Cache" FontWeight="SemiBold" />
+                        <TextBlock Text="Cache application metadata between launches for faster startup" FontSize="12" Opacity="0.65" />
+                    </StackPanel>
+                </ui:CardControl.Header>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <ui:Button Content="Clear Cache" Command="{Binding ClearCacheCommand}" Margin="0,0,12,0" />
+                    <ui:ToggleSwitch IsChecked="{Binding EnableAppInfoCache, Mode=TwoWay}" />
+                </StackPanel>
+            </ui:CardControl>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
