@@ -6,13 +6,13 @@
 
 Remove large batches of unwanted applications, clean leftover files & registry entries, and manage Windows startup items — now with a fast, clean, Mica-styled Dark & Light UI.
 
-[![Website](https://img.shields.io/badge/Website-Live%20Preview-0E94B8?style=for-the-badge)](https://shambhoo-narwaria.github.io/Uninstaller/)
+[![Website](https://img.shields.io/badge/Website-Live%20Preview-0E94B8?style=for-the-badge)](https://shambhoo-narwaria.github.io/ZeroTrace/)
 [![.NET 8](https://img.shields.io/badge/.NET-8.0-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/download/dotnet/8.0)
 [![WPF Fluent UI](https://img.shields.io/badge/UI-WPF%20%2B%20Fluent%20Design-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/lepoco/wpfui)
 [![Platform](https://img.shields.io/badge/OS-Windows%2010%20%2F%2011-0078D6?style=for-the-badge&logo=windows11&logoColor=white)](#system-requirements)
 [![License](https://img.shields.io/badge/License-Apache%202.0-10B981?style=for-the-badge)](Licence.txt)
 
-[Website](https://shambhoo-narwaria.github.io/Uninstaller/) • [Download](#download) • [Features](#key-features) • [ZeroTrace vs Classic BCU](#zerotrace-vs-classic-bcu) • [Architecture](#architecture) • [Build & Run](#build--run) • [Credits](#credits--license)
+[Website](https://shambhoo-narwaria.github.io/ZeroTrace/) • [Download](#download) • [Features](#key-features) • [ZeroTrace vs Classic BCU](#zerotrace-vs-classic-bcu) • [Architecture](#architecture) • [Build & Run](#build--run) • [Credits](#credits--license)
 
 </div>
 
@@ -108,7 +108,7 @@ source/
 
 ## Download
 
-Download the latest release directly from the **[Releases page](https://github.com/shambhoo-narwaria/Uninstaller/releases/latest)**:
+Download the latest release directly from the **[Releases page](https://github.com/shambhoo-narwaria/ZeroTrace/releases/latest)**:
 
 - **Single-File Installer (Recommended):** Download **`ZeroTrace.exe`** and run it to install ZeroTrace + all helper tools + Start Menu shortcut automatically.
 - **Portable Archive:** Download `ZeroTrace-vX.Y.Z-win-x64.zip`, extract it anywhere, and run `ZeroTrace.exe`.
@@ -125,8 +125,8 @@ Download the latest release directly from the **[Releases page](https://github.c
 
 ### 1. Clone the Repository
 ```powershell
-git clone https://github.com/shambhoo-narwaria/Uninstaller.git
-cd Uninstaller
+git clone https://github.com/shambhoo-narwaria/ZeroTrace.git
+cd ZeroTrace
 ```
 
 ### 2. Build
