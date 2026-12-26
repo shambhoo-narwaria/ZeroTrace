@@ -242,205 +242,116 @@
       margin-bottom: 34px;
     }
 
-    /* Interactive App Preview */
-    .sim-controls {
+    /* Real Screenshot Showcase & Lightbox */
+    .shot-tabs {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      align-items: center;
       gap: 8px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
-    .sim-chip {
-      padding: 5px 12px;
+    .shot-tab {
+      padding: 6px 13px;
       border-radius: var(--radius-pill);
       border: 1px solid var(--border);
       background: var(--card);
       color: var(--text-secondary);
-      font-size: 12px;
+      font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
+      transition: all 0.15s ease;
     }
-    .sim-chip.active {
+    .shot-tab:hover { background: var(--hover); color: var(--text); }
+    .shot-tab.active {
       background: var(--accent-soft);
       border-color: var(--accent-soft-border);
       color: var(--accent);
     }
-    .sim-chip.sim-mode.active {
-      background: var(--info-bg);
-      border-color: var(--info-border);
-      color: var(--info);
-    }
 
-    .app-window {
+    .shot-frame {
       max-width: 1080px;
       margin: 0 auto;
-      border-radius: var(--radius-card);
+      border-radius: 10px;
       border: 1px solid var(--border-elevated);
-      background: var(--canvas);
+      background: var(--chrome);
       box-shadow: var(--shadow);
       overflow: hidden;
-      text-align: left;
     }
 
-    .app-titlebar {
-      height: 40px;
+    .shot-stage {
+      position: relative;
       background: var(--chrome);
-      border-bottom: 1px solid var(--border);
-      padding: 0 14px;
+      cursor: zoom-in;
+      overflow: hidden;
+    }
+
+    .shot-stage img {
+      display: block;
+      width: 100%;
+      height: auto;
+      transition: opacity 0.18s ease;
+    }
+
+    .shot-caption-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
+      padding: 10px 16px;
+      background: var(--elevated);
+      border-top: 1px solid var(--border);
       font-size: 12.5px;
-      font-weight: 600;
-    }
-
-    .app-title-left { display: flex; align-items: center; gap: 8px; }
-
-    .status-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 2px 8px;
-      border-radius: var(--radius-ctrl);
-      font-size: 11.5px;
-      font-weight: 600;
-      border: 1px solid transparent;
-    }
-    .pill-verysafe { background: var(--verysafe-bg); border-color: var(--verysafe-border); color: var(--verysafe-fg); }
-    .pill-safe { background: var(--safe-bg); border-color: var(--safe-border); color: var(--safe-fg); }
-    .pill-caution { background: var(--caution-bg); border-color: var(--caution-border); color: var(--caution-fg); }
-    .pill-danger { background: var(--danger-bg); border-color: var(--danger-border); color: var(--danger-fg); }
-    .pill-accent { background: var(--accent-soft); border-color: var(--accent-soft-border); color: var(--accent); }
-    .pill-info { background: var(--info-bg); border-color: var(--info-border); color: var(--info); }
-
-    .app-shell {
-      display: grid;
-      grid-template-columns: 204px 1fr 276px;
-      min-height: 410px;
-    }
-
-    .app-sidebar {
-      background: var(--chrome);
-      border-right: 1px solid var(--border);
-      padding: 12px 8px;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-    }
-
-    .sidebar-label {
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--text-muted);
-      padding: 2px 10px 6px;
-    }
-
-    .side-btn {
-      display: flex;
-      align-items: center;
-      gap: 9px;
-      padding: 8px 10px;
-      border-radius: var(--radius-ctrl);
-      border: 1px solid transparent;
-      background: transparent;
       color: var(--text-secondary);
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
       text-align: left;
-      width: 100%;
-    }
-    .side-btn:hover { background: var(--hover); color: var(--text); }
-    .side-btn.active {
-      background: var(--selected);
-      border-color: var(--accent-soft-border);
-      color: var(--text);
-      box-shadow: inset 3px 0 0 var(--accent);
     }
 
-    .app-workspace {
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .kpi-grid {
+    .shot-thumbs {
+      max-width: 1080px;
+      margin: 14px auto 0;
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(7, 1fr);
       gap: 8px;
     }
 
-    .kpi {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-card);
-      padding: 9px 11px;
+    .shot-thumb {
+      border-radius: 6px;
+      border: 2px solid var(--border);
+      overflow: hidden;
+      cursor: pointer;
+      opacity: 0.65;
+      transition: opacity 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
+      background: var(--chrome);
+      padding: 0;
     }
-    .kpi-label { font-size: 11px; color: var(--text-muted); font-weight: 600; }
-    .kpi-val { font-size: 17px; font-weight: 700; margin-top: 2px; }
+    .shot-thumb:hover { opacity: 0.95; transform: translateY(-1px); }
+    .shot-thumb.active { border-color: var(--accent); opacity: 1; }
+    .shot-thumb img { display: block; width: 100%; height: auto; }
 
-    .sim-banner {
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
       display: none;
       align-items: center;
-      gap: 8px;
-      padding: 8px 12px;
-      border-radius: var(--radius-card);
-      background: var(--info-bg);
-      border: 1px solid var(--info-border);
-      color: var(--info);
-      font-size: 12px;
-      font-weight: 600;
+      justify-content: center;
+      background: rgba(7, 9, 13, 0.88);
+      backdrop-filter: blur(8px);
+      padding: 24px;
+      cursor: zoom-out;
     }
-    .sim-banner.show { display: flex; }
-
-    .table-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-card);
-      overflow: hidden;
-      flex: 1;
-    }
-
-    .table-row {
-      display: grid;
-      grid-template-columns: 20px 1fr auto auto;
-      align-items: center;
-      gap: 10px;
-      padding: 9px 12px;
-      border-bottom: 1px solid var(--border-divider);
-      font-size: 12.5px;
-      cursor: pointer;
-    }
-    .compact .table-row { padding: 5px 12px; }
-    .table-row:last-child { border-bottom: none; }
-    .table-row:hover { background: var(--hover); }
-    .table-row.is-selected { background: var(--selected); }
-
-    .staging-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 9px 12px;
-      border-radius: var(--radius-card);
-      background: var(--elevated);
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 96vw;
+      max-height: 92vh;
+      border-radius: 8px;
       border: 1px solid var(--border-elevated);
-      font-size: 12px;
-      gap: 10px;
+      box-shadow: var(--shadow);
     }
 
-    .app-inspector {
-      background: var(--elevated);
-      border-left: 1px solid var(--border-elevated);
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      font-size: 12px;
+    @media (max-width: 720px) {
+      .shot-thumbs { grid-template-columns: repeat(4, 1fr); }
     }
-    .insp-label { font-size: 11px; font-weight: 600; color: var(--text-muted); }
 
     /* Sections */
     section { padding: 60px 0; }
@@ -635,175 +546,45 @@
           <span>No Ads or Bloatware</span>
         </div>
 
-        <!-- Interactive Preview Controls -->
-        <div class="sim-controls">
-          <button class="sim-chip active" id="btnDensityStd" type="button">Standard View</button>
-          <button class="sim-chip" id="btnDensityCmp" type="button">Compact View</button>
-          <button class="sim-chip sim-mode" id="btnDryRun" type="button">Preview Dry-Run Mode</button>
+        <!-- Real Screenshots Showcase -->
+        <div class="shot-tabs" id="shotTabs">
+          <button class="shot-tab active" data-idx="0" type="button">Installed Apps (Dark)</button>
+          <button class="shot-tab" data-idx="1" type="button">Installed Apps (Light)</button>
+          <button class="shot-tab" data-idx="2" type="button">Details Inspector</button>
+          <button class="shot-tab" data-idx="3" type="button">Leftover Cleaner</button>
+          <button class="shot-tab" data-idx="4" type="button">Startup Manager</button>
+          <button class="shot-tab" data-idx="5" type="button">Power Tools</button>
+          <button class="shot-tab" data-idx="6" type="button">Settings</button>
         </div>
 
-        <!-- Interactive App Window -->
-        <div class="app-window" id="appWindow" aria-label="Interactive Modern UI Preview">
-          <div class="app-titlebar">
-            <div class="app-title-left">
-              <svg width="16" height="16" viewBox="0 0 64 64" aria-hidden="true">
-                <circle cx="32" cy="32" r="17" fill="none" stroke="var(--text-secondary)" stroke-width="7"/>
-                <line x1="12" y1="52" x2="52" y2="12" stroke="var(--chrome)" stroke-width="10"/>
-                <line x1="15" y1="49" x2="49" y2="15" stroke="var(--accent)" stroke-width="5.5" stroke-linecap="round"/>
-              </svg>
-              <span>ZeroTrace</span>
-            </div>
-            <span class="status-pill pill-verysafe">Engine Ready</span>
+        <div class="shot-frame">
+          <div class="shot-stage" id="shotStage" title="Click to view full screen">
+            <img id="shotMain" src="assets/screenshots/apps-dark.png" alt="ZeroTrace — Installed Applications (Dark Mode)" />
           </div>
-
-          <div class="app-shell">
-            <div class="app-sidebar">
-              <div class="sidebar-label">Workspace</div>
-              <button class="side-btn active" data-tab="apps" type="button">Installed Apps</button>
-              <button class="side-btn" data-tab="leftovers" type="button">Leftover Cleaner</button>
-              <button class="side-btn" data-tab="startup" type="button">Startup Manager</button>
-              <button class="side-btn" data-tab="tools" type="button">Power Tools</button>
-              <div style="margin-top:auto; padding:10px; border-radius:6px; background:var(--card); border:1px solid var(--border); font-size:11px;">
-                <div style="font-weight:700; color:var(--text);">ZeroTrace</div>
-                <div style="color:var(--text-muted);">Powered by BCU • Apache 2.0</div>
-              </div>
-            </div>
-
-            <div class="app-workspace">
-              <div id="simBanner" class="sim-banner">
-                <span>Simulation Active — No files, applications, or registry keys will be modified.</span>
-              </div>
-
-              <!-- Installed Apps Tab -->
-              <div id="tab-apps" class="tab-pane" style="display:flex; flex-direction:column; gap:10px; flex:1;">
-                <div class="kpi-grid">
-                  <div class="kpi"><div class="kpi-label">Installed</div><div class="kpi-val num">184</div></div>
-                  <div class="kpi"><div class="kpi-label">Footprint</div><div class="kpi-val num">42.8 GB</div></div>
-                  <div class="kpi"><div class="kpi-label">Selected</div><div class="kpi-val num" style="color:var(--accent);">3</div></div>
-                  <div class="kpi"><div class="kpi-label">Reclaimable</div><div class="kpi-val num" style="color:var(--verysafe-fg);">3.9 GB</div></div>
-                </div>
-                <div class="table-box">
-                  <div class="table-row is-selected">
-                    <input type="checkbox" checked aria-label="Select Legacy SDK" />
-                    <div><div style="font-weight:600;">Legacy Studio SDK</div><div style="font-size:11.5px; color:var(--text-muted);">Acme Corp • v14.2.1</div></div>
-                    <span class="status-pill pill-accent">MSI</span>
-                    <span class="num" style="font-weight:600;">2.41 GB</span>
-                  </div>
-                  <div class="table-row is-selected">
-                    <input type="checkbox" checked aria-label="Select Media Pack" />
-                    <div><div style="font-weight:600;">Old Media Codec Suite</div><div style="font-size:11.5px; color:var(--text-muted);">OpenCodec • v3.8.0</div></div>
-                    <span class="status-pill pill-accent">Inno Setup</span>
-                    <span class="num" style="font-weight:600;">1.18 GB</span>
-                  </div>
-                  <div class="table-row is-selected">
-                    <input type="checkbox" checked aria-label="Select Store App" />
-                    <div><div style="font-weight:600;">Sample Store Companion</div><div style="font-size:11.5px; color:var(--text-muted);">Microsoft Store • v2.0</div></div>
-                    <span class="status-pill pill-accent">Store App</span>
-                    <span class="num" style="font-weight:600;">312 MB</span>
-                  </div>
-                  <div class="table-row">
-                    <input type="checkbox" aria-label="Select Visual Studio Code" />
-                    <div><div style="font-weight:600;">Visual Studio Code</div><div style="font-size:11.5px; color:var(--text-muted);">Microsoft Corporation • v1.96</div></div>
-                    <span class="status-pill pill-verysafe">Quiet Ready</span>
-                    <span class="num" style="font-weight:600;">410 MB</span>
-                  </div>
-                </div>
-                <div class="staging-bar">
-                  <div style="display:flex; align-items:center; gap:8px;">
-                    <span class="status-pill pill-accent num">3 Selected</span>
-                    <span style="color:var(--text-secondary);" class="num">Reclaimable: 3.9 GB</span>
-                  </div>
-                  <button id="simActionBtn" class="btn btn-danger" type="button" style="padding:6px 14px; font-size:12px;">Uninstall 3 Apps</button>
-                </div>
-              </div>
-
-              <!-- Leftovers Tab -->
-              <div id="tab-leftovers" class="tab-pane" style="display:none; flex-direction:column; gap:10px; flex:1;">
-                <div class="table-box">
-                  <div class="table-row is-selected">
-                    <input type="checkbox" checked aria-label="Select Very Safe Leftover" />
-                    <div class="mono" style="font-size:12px;">C:\ProgramData\Acme\LegacySDK\cache</div>
-                    <span class="status-pill pill-verysafe">Very Safe</span>
-                    <span style="color:var(--text-muted); font-size:11.5px;">Folder</span>
-                  </div>
-                  <div class="table-row is-selected">
-                    <input type="checkbox" checked aria-label="Select Safe Leftover" />
-                    <div class="mono" style="font-size:12px;">HKCU\Software\OpenCodec\Preferences</div>
-                    <span class="status-pill pill-safe">Safe</span>
-                    <span style="color:var(--text-muted); font-size:11.5px;">Registry</span>
-                  </div>
-                  <div class="table-row">
-                    <input type="checkbox" aria-label="Select Review Leftover" />
-                    <div class="mono" style="font-size:12px;">C:\Users\Public\Documents\SharedCodecs</div>
-                    <span class="status-pill pill-caution">Review</span>
-                    <span style="color:var(--text-muted); font-size:11.5px;">Folder</span>
-                  </div>
-                  <div class="table-row">
-                    <input type="checkbox" aria-label="Select Risky Leftover" />
-                    <div class="mono" style="font-size:12px;">HKLM\SYSTEM\CurrentControlSet\Services\SharedDrv</div>
-                    <span class="status-pill pill-danger">Risky</span>
-                    <span style="color:var(--text-muted); font-size:11.5px;">Registry</span>
-                  </div>
-                </div>
-                <div class="staging-bar">
-                  <span style="color:var(--text-secondary);">Safe items pre-selected; Risky items protected by explicit confirmation</span>
-                  <span class="btn btn-danger" style="padding:6px 12px; font-size:12px;">Delete Permanently</span>
-                </div>
-              </div>
-
-              <!-- Startup Tab -->
-              <div id="tab-startup" class="tab-pane" style="display:none; flex-direction:column; gap:10px; flex:1;">
-                <div class="table-box">
-                  <div class="table-row">
-                    <span></span>
-                    <div><div style="font-weight:600;">OneDrive Sync Client</div><div class="mono" style="font-size:11px; color:var(--text-muted);">HKCU\...\Run\OneDrive</div></div>
-                    <span class="status-pill pill-verysafe">Enabled</span>
-                    <span style="color:var(--text-muted); font-size:11.5px;">Registry</span>
-                  </div>
-                  <div class="table-row">
-                    <span></span>
-                    <div><div style="font-weight:600;">Legacy Telemetry Agent</div><div class="mono" style="font-size:11px; color:var(--text-muted);">Task Scheduler • \Acme\Telemetry</div></div>
-                    <span class="status-pill pill-caution">Disabled</span>
-                    <span style="color:var(--text-muted); font-size:11.5px;">Task</span>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Power Tools Tab -->
-              <div id="tab-tools" class="tab-pane" style="display:none; flex-direction:column; gap:10px; flex:1;">
-                <div class="kpi-grid" style="grid-template-columns:repeat(2,1fr);">
-                  <div class="kpi"><div style="font-weight:600; font-size:13px;">Uninstall from Folder</div><div style="font-size:11.5px; color:var(--text-muted); margin-top:3px;">Remove unregistered &amp; portable apps</div></div>
-                  <div class="kpi"><div style="font-weight:600; font-size:13px;">Program Files Orphan Scan</div><div style="font-size:11.5px; color:var(--text-muted); margin-top:3px;">Find leftover folders from old apps</div></div>
-                  <div class="kpi"><div style="font-weight:600; font-size:13px;">System Restore Point</div><div style="font-size:11.5px; color:var(--text-muted); margin-top:3px;">Snapshot Windows state in one click</div></div>
-                  <div class="kpi"><div style="font-weight:600; font-size:13px;">Launch Classic BCU</div><div style="font-size:11.5px; color:var(--text-muted); margin-top:3px;">Open original WinForms UI anytime</div></div>
-                </div>
-              </div>
-            </div>
-
-            <div class="app-inspector">
-              <div style="font-size:14px; font-weight:700;">Legacy Studio SDK</div>
-              <div style="color:var(--text-secondary);">Acme Corp • 64-bit • MSI</div>
-              <div>
-                <div class="insp-label">Digital Certificate</div>
-                <div style="color:var(--verysafe-fg); font-weight:600; margin-top:2px;">Valid (Acme Corp)</div>
-              </div>
-              <div>
-                <div class="insp-label">Install Location</div>
-                <div class="mono" style="color:var(--text-secondary); word-break:break-all; margin-top:2px;">C:\Program Files\Acme\LegacySDK</div>
-              </div>
-              <div>
-                <div class="insp-label">Uninstall Command</div>
-                <div class="mono" style="color:var(--text-muted); word-break:break-all; margin-top:2px;">MsiExec.exe /X{4A9E-8F10-2B01}</div>
-              </div>
-              <div style="margin-top:auto; display:grid; grid-template-columns:1fr 1fr; gap:6px;">
-                <span class="btn" style="font-size:11.5px; padding:6px;">Modify</span>
-                <span class="btn" style="font-size:11.5px; padding:6px;">Regedit</span>
-              </div>
+          <div class="shot-caption-bar">
+            <span id="shotCaption">Installed Applications (Dark Mode) — Grouped by publisher with live footprint KPIs, quick filter pills, and source badges.</span>
+            <div style="display:flex; gap:6px; flex-shrink:0;">
+              <button class="btn" id="shotPrev" type="button" style="padding:4px 10px; font-size:12px;">Prev</button>
+              <button class="btn" id="shotNext" type="button" style="padding:4px 10px; font-size:12px;">Next</button>
             </div>
           </div>
+        </div>
+
+        <div class="shot-thumbs" id="shotThumbs">
+          <button class="shot-thumb active" data-idx="0" type="button" title="Installed Apps (Dark)"><img src="assets/screenshots/apps-dark.png" alt="Installed Apps Dark" loading="lazy" /></button>
+          <button class="shot-thumb" data-idx="1" type="button" title="Installed Apps (Light)"><img src="assets/screenshots/apps-light.png" alt="Installed Apps Light" loading="lazy" /></button>
+          <button class="shot-thumb" data-idx="2" type="button" title="Details Inspector"><img src="assets/screenshots/apps-inspector.png" alt="Details Inspector" loading="lazy" /></button>
+          <button class="shot-thumb" data-idx="3" type="button" title="Leftover Cleaner"><img src="assets/screenshots/leftovers.png" alt="Leftover Cleaner" loading="lazy" /></button>
+          <button class="shot-thumb" data-idx="4" type="button" title="Startup Manager"><img src="assets/screenshots/startup.png" alt="Startup Manager" loading="lazy" /></button>
+          <button class="shot-thumb" data-idx="5" type="button" title="Power Tools"><img src="assets/screenshots/power-tools.png" alt="Power Tools" loading="lazy" /></button>
+          <button class="shot-thumb" data-idx="6" type="button" title="Settings"><img src="assets/screenshots/settings.png" alt="Settings" loading="lazy" /></button>
         </div>
       </div>
     </section>
+
+    <div class="lightbox" id="lightbox" aria-label="Full screen screenshot preview">
+      <img id="lightboxImg" src="assets/screenshots/apps-dark.png" alt="ZeroTrace full screen preview" />
+    </div>
 
     <!-- Core Features -->
     <section id="features">
@@ -947,12 +728,35 @@
     const root = document.documentElement;
     const themeToggle = document.getElementById("themeToggle");
     const themeLabel = document.getElementById("themeLabel");
-    const appWindow = document.getElementById("appWindow");
-    const simBanner = document.getElementById("simBanner");
-    const simActionBtn = document.getElementById("simActionBtn");
-    const btnDryRun = document.getElementById("btnDryRun");
-    const btnDensityStd = document.getElementById("btnDensityStd");
-    const btnDensityCmp = document.getElementById("btnDensityCmp");
+    const shotMain = document.getElementById("shotMain");
+    const shotCaption = document.getElementById("shotCaption");
+    const shotStage = document.getElementById("shotStage");
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+
+    const shots = [
+      { src: "assets/screenshots/apps-dark.png", alt: "ZeroTrace Installed Applications (Dark Mode)", caption: "Installed Applications (Dark Mode) — Grouped by publisher with live footprint KPIs, quick filter pills, and source badges." },
+      { src: "assets/screenshots/apps-light.png", alt: "ZeroTrace Installed Applications (Light Mode)", caption: "Installed Applications (Light Mode) — Crisp glare-controlled Alabaster-Slate theme for long daytime sessions." },
+      { src: "assets/screenshots/apps-inspector.png", alt: "ZeroTrace Search & Details Inspector", caption: "Search & Details Inspector — Instant filtering, digital certificate verification, registry paths, uninstall commands, custom notes, and Dry-Run." },
+      { src: "assets/screenshots/leftovers.png", alt: "ZeroTrace Leftover Cleaner", caption: "Leftover Cleaner — Program Files orphan & post-uninstall scanner with color + icon safety badges and backup-before-delete." },
+      { src: "assets/screenshots/startup.png", alt: "ZeroTrace Startup Manager", caption: "Startup Manager — Inline enable/disable switches for services, scheduled tasks, and registry startup entries." },
+      { src: "assets/screenshots/power-tools.png", alt: "ZeroTrace Power Tools", caption: "Power Tools — Uninstall from folder, Program Files orphan scan, System Restore Point, Windows Features, Disk Cleanup, and logs." },
+      { src: "assets/screenshots/settings.png", alt: "ZeroTrace Settings", caption: "Settings — Full BCU scan source toggles, quiet automatization, restore point defaults, and one-click Reset to Safe Defaults." }
+    ];
+
+    let activeIdx = 0;
+
+    function showShot(idx) {
+      activeIdx = (idx + shots.length) % shots.length;
+      const s = shots[activeIdx];
+      shotMain.src = s.src;
+      shotMain.alt = s.alt;
+      shotCaption.textContent = s.caption;
+      lightboxImg.src = s.src;
+      lightboxImg.alt = s.alt;
+      document.querySelectorAll(".shot-tab").forEach((b, i) => b.classList.toggle("active", i === activeIdx));
+      document.querySelectorAll(".shot-thumb").forEach((b, i) => b.classList.toggle("active", i === activeIdx));
+    }
 
     function syncThemeLabel() {
       themeLabel.textContent = root.getAttribute("data-theme") === "dark" ? "Light Mode" : "Dark Mode";
@@ -961,49 +765,29 @@
     const saved = localStorage.getItem("bcu-site-theme");
     if (saved) root.setAttribute("data-theme", saved);
     syncThemeLabel();
+    if (root.getAttribute("data-theme") === "light") showShot(1);
 
     themeToggle.addEventListener("click", () => {
       const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
       root.setAttribute("data-theme", next);
       localStorage.setItem("bcu-site-theme", next);
       syncThemeLabel();
+      if (activeIdx === 0 && next === "light") showShot(1);
+      else if (activeIdx === 1 && next === "dark") showShot(0);
     });
 
-    document.querySelectorAll(".side-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".side-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        const target = btn.dataset.tab;
-        document.querySelectorAll(".tab-pane").forEach(p => {
-          p.style.display = p.id === "tab-" + target ? "flex" : "none";
-        });
-      });
+    document.querySelectorAll(".shot-tab, .shot-thumb").forEach(btn => {
+      btn.addEventListener("click", () => showShot(Number(btn.dataset.idx)));
     });
+    document.getElementById("shotPrev").addEventListener("click", () => showShot(activeIdx - 1));
+    document.getElementById("shotNext").addEventListener("click", () => showShot(activeIdx + 1));
 
-    btnDensityStd.addEventListener("click", () => {
-      appWindow.classList.remove("compact");
-      btnDensityStd.classList.add("active");
-      btnDensityCmp.classList.remove("active");
-    });
-
-    btnDensityCmp.addEventListener("click", () => {
-      appWindow.classList.add("compact");
-      btnDensityCmp.classList.add("active");
-      btnDensityStd.classList.remove("active");
-    });
-
-    let dryRun = false;
-    btnDryRun.addEventListener("click", () => {
-      dryRun = !dryRun;
-      btnDryRun.classList.toggle("active", dryRun);
-      simBanner.classList.toggle("show", dryRun);
-      if (dryRun) {
-        simActionBtn.className = "btn btn-info";
-        simActionBtn.textContent = "Simulate Uninstall (3)";
-      } else {
-        simActionBtn.className = "btn btn-danger";
-        simActionBtn.textContent = "Uninstall 3 Apps";
-      }
+    shotStage.addEventListener("click", () => lightbox.classList.add("open"));
+    lightbox.addEventListener("click", () => lightbox.classList.remove("open"));
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") lightbox.classList.remove("open");
+      else if (e.key === "ArrowRight") showShot(activeIdx + 1);
+      else if (e.key === "ArrowLeft") showShot(activeIdx - 1);
     });
   </script>
 </body>

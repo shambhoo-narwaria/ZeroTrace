@@ -14,6 +14,10 @@ Remove large batches of unwanted applications, clean leftover files & registry e
 
 [Website](https://shambhoo-narwaria.github.io/ZeroTrace/) • [Download](#download) • [Features](#key-features) • [ZeroTrace vs Classic BCU](#zerotrace-vs-classic-bcu) • [Architecture](#architecture) • [Build & Run](#build--run) • [Credits](#credits--license)
 
+<br />
+
+<img src="assets/screenshots/apps-dark.png" alt="ZeroTrace — Modern Windows 11 Uninstaller (Dark Mode)" width="100%" />
+
 </div>
 
 ---
