@@ -57,7 +57,7 @@ jobs:
         with:
           name: ZeroTrace-win-x64
           path: |
-            releases/uninstaller.exe
+            releases/ZeroTrace.exe
             releases/*.zip
             releases/SHA256SUMS.txt
 
@@ -68,6 +68,6 @@ jobs:
           name: "ZeroTrace ${{ steps.ver.outputs.tag }}"
           generate_release_notes: true
           files: |
-            releases/uninstaller.exe
+            releases/ZeroTrace.exe
             releases/*.zip
             releases/SHA256SUMS.txt

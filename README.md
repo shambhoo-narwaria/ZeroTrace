@@ -110,7 +110,7 @@ source/
 
 Download the latest release directly from the **[Releases page](https://github.com/shambhoo-narwaria/Uninstaller/releases/latest)**:
 
-- **Single-File Installer (Recommended):** Download **`uninstaller.exe`** and run it to install ZeroTrace + all helper tools + Start Menu shortcut automatically.
+- **Single-File Installer (Recommended):** Download **`ZeroTrace.exe`** and run it to install ZeroTrace + all helper tools + Start Menu shortcut automatically.
 - **Portable Archive:** Download `ZeroTrace-vX.Y.Z-win-x64.zip`, extract it anywhere, and run `ZeroTrace.exe`.
 
 *(Requires [.NET 8.0 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/8.0).)*

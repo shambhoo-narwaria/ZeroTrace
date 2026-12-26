@@ -102,19 +102,19 @@ if (-not $iscc) {
     if ($cmd) { $iscc = $cmd.Source }
 }
 
-$installerExe = Join-Path $releasesDir "uninstaller.exe"
+$installerExe = Join-Path $releasesDir "ZeroTrace.exe"
 if ($iscc) {
-    Write-Host "Building Inno Setup installer (uninstaller.exe) using $iscc..." -ForegroundColor Cyan
+    Write-Host "Building Inno Setup installer (ZeroTrace.exe) using $iscc..." -ForegroundColor Cyan
     $issPath = Join-Path $repoRoot "installer\ModernInstaller.iss"
     & $iscc "/DAppVersion=$Version" "/DSourceDir=$stageDir" "/DOutputDir=$releasesDir" $issPath
     if ($LASTEXITCODE -ne 0) { throw "Inno Setup compilation failed" }
 
     if (Test-Path $installerExe) {
         $exeHash = (Get-FileHash -Path $installerExe -Algorithm SHA256).Hash.ToLowerInvariant()
-        $checksumLines += "$exeHash  uninstaller.exe"
+        $checksumLines += "$exeHash  ZeroTrace.exe"
     }
 } else {
-    Write-Host "Inno Setup (ISCC.exe) not found locally — skipping uninstaller.exe build (GitHub Actions will build it automatically)." -ForegroundColor Yellow
+    Write-Host "Inno Setup (ISCC.exe) not found locally — skipping ZeroTrace.exe build (GitHub Actions will build it automatically)." -ForegroundColor Yellow
 }
 
 # Generate SHA-256 checksum file
