@@ -1,4 +1,4 @@
-param(
+﻿param(
     [string]$Version = "1.0.0",
     [string]$Configuration = "Release",
     [string]$Platform = "x64"
@@ -91,7 +91,7 @@ $checksumLines = @()
 $zipHash = (Get-FileHash -Path $zipPath -Algorithm SHA256).Hash.ToLowerInvariant()
 $checksumLines += "$zipHash  $zipName"
 
-# Build single-file Inno Setup installer (uninstaller.exe) if ISCC.exe is available
+# Build single-file Inno Setup installer (ZeroTrace.exe) if ISCC.exe is available
 $isccCandidates = @(
     "C:\Program Files (x86)\Inno Setup 6\ISCC.exe",
     "C:\Program Files\Inno Setup 6\ISCC.exe"

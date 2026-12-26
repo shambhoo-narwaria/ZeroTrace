@@ -47,7 +47,7 @@ jobs:
           echo "version=$v" >> $env:GITHUB_OUTPUT
           echo "tag=v$v" >> $env:GITHUB_OUTPUT
 
-      - name: Build & Package ZeroTrace + Uninstaller.exe (win-x64)
+      - name: Build & Package ZeroTrace.exe + Portable ZIP (win-x64)
         shell: pwsh
         run: |
           .\publish-modern.ps1 -Version "${{ steps.ver.outputs.version }}" -Configuration Release -Platform x64

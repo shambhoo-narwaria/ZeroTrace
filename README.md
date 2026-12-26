@@ -81,7 +81,7 @@ flowchart LR
 
 ```text
 source/
-├── BulkCrapUninstaller.ModernUI/   # New WPF + Fluent Design frontend (BCUninstaller.Modern.exe)
+├── BulkCrapUninstaller.ModernUI/   # ZeroTrace WPF + Fluent Design frontend (ZeroTrace.exe)
 │   ├── Views/
 │   │   ├── MainWindow.xaml         # FluentWindow shell, Mica backdrop & sidebar navigation
 │   │   ├── Pages/                  # AppsPage, LeftoversPage, StartupPage, ToolsPage, SettingsPage
