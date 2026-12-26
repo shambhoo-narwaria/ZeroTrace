@@ -1,4 +1,4 @@
-param(
+﻿param(
     [string]$Version = "1.0.0",
     [string]$Configuration = "Release",
     [string]$Platform = "x64"
@@ -87,15 +87,47 @@ if (Test-Path $zipPath) { Remove-Item $zipPath -Force }
 Write-Host "Creating release archive: $zipPath" -ForegroundColor Cyan
 Compress-Archive -Path "$stageDir\*" -DestinationPath $zipPath -CompressionLevel Optimal
 
+$checksumLines = @()
+$zipHash = (Get-FileHash -Path $zipPath -Algorithm SHA256).Hash.ToLowerInvariant()
+$checksumLines += "$zipHash  $zipName"
+
+# Build single-file Inno Setup installer (uninstaller.exe) if ISCC.exe is available
+$isccCandidates = @(
+    "C:\Program Files (x86)\Inno Setup 6\ISCC.exe",
+    "C:\Program Files\Inno Setup 6\ISCC.exe"
+)
+$iscc = $isccCandidates | Where-Object { Test-Path $_ } | Select-Object -First 1
+if (-not $iscc) {
+    $cmd = Get-Command iscc -ErrorAction SilentlyContinue
+    if ($cmd) { $iscc = $cmd.Source }
+}
+
+$installerExe = Join-Path $releasesDir "uninstaller.exe"
+if ($iscc) {
+    Write-Host "Building Inno Setup installer (uninstaller.exe) using $iscc..." -ForegroundColor Cyan
+    $issPath = Join-Path $repoRoot "installer\ModernInstaller.iss"
+    & $iscc "/DAppVersion=$Version" "/DSourceDir=$stageDir" "/DOutputDir=$releasesDir" $issPath
+    if ($LASTEXITCODE -ne 0) { throw "Inno Setup compilation failed" }
+
+    if (Test-Path $installerExe) {
+        $exeHash = (Get-FileHash -Path $installerExe -Algorithm SHA256).Hash.ToLowerInvariant()
+        $checksumLines += "$exeHash  uninstaller.exe"
+    }
+} else {
+    Write-Host "Inno Setup (ISCC.exe) not found locally — skipping uninstaller.exe build (GitHub Actions will build it automatically)." -ForegroundColor Yellow
+}
+
 # Generate SHA-256 checksum file
-$hash = (Get-FileHash -Path $zipPath -Algorithm SHA256).Hash.ToLowerInvariant()
 $checksumPath = Join-Path $releasesDir "SHA256SUMS.txt"
-"$hash  $zipName" | Set-Content -Path $checksumPath -Encoding ASCII
+$checksumLines | Set-Content -Path $checksumPath -Encoding ASCII
 
 # Cleanup staging folder
 Remove-Item $stageDir -Recurse -Force
 
 Write-Host ""
 Write-Host "Release package ready!" -ForegroundColor Green
-Write-Host "  Archive : $zipPath"
-Write-Host "  SHA-256 : $hash"
+Write-Host "  Archive   : $zipPath"
+if (Test-Path $installerExe) {
+    Write-Host "  Installer : $installerExe"
+}
+Write-Host "  Checksums : $checksumPath"

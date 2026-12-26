@@ -108,11 +108,10 @@ source/
 
 ## Download
 
-Download the latest ready-to-run Windows x64 portable package (includes `BCUninstaller.Modern.exe` and all BCU helper tools) directly from the **[Releases page](https://github.com/shambhoo-narwaria/Uninstaller/releases/latest)**:
+Download the latest release directly from the **[Releases page](https://github.com/shambhoo-narwaria/Uninstaller/releases/latest)**:
 
-1. Download `BCUninstaller-Modern-vX.Y.Z-win-x64.zip`.
-2. Extract the archive to any folder.
-3. Run `BCUninstaller.Modern.exe` (accept the Administrator prompt for full system access).
+- **Single-File Installer (Recommended):** Download **`uninstaller.exe`** and run it to install Bulk Crap Uninstaller Modern UI + all helper tools + Start Menu shortcut automatically.
+- **Portable Archive:** Download `BCUninstaller-Modern-vX.Y.Z-win-x64.zip`, extract it anywhere, and run `BCUninstaller.Modern.exe`.
 
 *(Requires [.NET 8.0 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/8.0).)*
 
