@@ -43,8 +43,8 @@ Name: "desktopicon"; Description: "{cm:CreateDesktopIcon}"; GroupDescription: "{
 Source: "{#SourceDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
-Name: "{group}\ZeroTrace"; Filename: "{app}\ZeroTrace.exe"
-Name: "{autodesktop}\ZeroTrace"; Filename: "{app}\ZeroTrace.exe"; Tasks: desktopicon
+Name: "{group}\ZeroTrace"; Filename: "{app}\ZeroTrace.exe"; IconFilename: "{app}\ZeroTrace.exe"
+Name: "{autodesktop}\ZeroTrace"; Filename: "{app}\ZeroTrace.exe"; IconFilename: "{app}\ZeroTrace.exe"; Tasks: desktopicon
 
 [Run]
 Filename: "{app}\ZeroTrace.exe"; Description: "{cm:LaunchProgram,ZeroTrace}"; Flags: nowait postinstall skipifsilent shellexec

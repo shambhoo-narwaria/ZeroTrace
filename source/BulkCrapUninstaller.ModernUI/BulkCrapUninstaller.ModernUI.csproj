@@ -13,6 +13,10 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Resource Include="Resources\app.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\UninstallTools\UninstallTools.csproj" />
     <ProjectReference Include="..\KlocTools\KlocTools.csproj" />
   </ItemGroup>

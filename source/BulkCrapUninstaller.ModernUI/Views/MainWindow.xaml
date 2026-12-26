@@ -3,6 +3,7 @@
                  xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                  xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
                  Title="ZeroTrace"
+                 Icon="pack://application:,,,/Resources/app.ico"
                  Width="1320"
                  Height="820"
                  MinWidth="980"
@@ -34,7 +35,7 @@
                          Height="40"
                          Padding="14,0,0,0">
                 <ui:TitleBar.Icon>
-                    <ui:SymbolIcon Symbol="ShieldCheckmark24" FontSize="17" Foreground="{DynamicResource BcuAccentPrimaryBrush}" />
+                    <ui:ImageIcon Source="pack://application:,,,/Resources/app.ico" Width="18" Height="18" />
                 </ui:TitleBar.Icon>
                 <ui:TitleBar.Header>
                     <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" Margin="0,0,8,0">
@@ -182,8 +183,8 @@
                             Padding="12">
                         <StackPanel>
                             <StackPanel Orientation="Horizontal" Margin="0,0,0,3">
-                                <ui:SymbolIcon Symbol="ShieldCheckmark24" FontSize="14" Foreground="{DynamicResource BcuAccentPrimaryBrush}" Margin="0,0,6,0" />
-                                <TextBlock Text="ZeroTrace" FontFamily="{StaticResource BcuFontSmall}" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource BcuTextPrimaryBrush}" />
+                                <Image Source="pack://application:,,,/Resources/app.ico" Width="16" Height="16" RenderOptions.BitmapScalingMode="HighQuality" Margin="0,0,6,0" />
+                                <TextBlock Text="ZeroTrace" FontFamily="{StaticResource BcuFontSmall}" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource BcuTextPrimaryBrush}" VerticalAlignment="Center" />
                             </StackPanel>
                             <TextBlock Text="Powered by BCU • Apache 2.0"
                                        FontFamily="{StaticResource BcuFontSmall}"
