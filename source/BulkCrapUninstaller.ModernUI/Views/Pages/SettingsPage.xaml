@@ -187,7 +187,7 @@
                 <ui:ToggleSwitch IsChecked="{Binding KillStuckQuietUninstallers, Mode=TwoWay}" />
             </ui:CardControl>
 
-            <ui:CardControl Icon="{ui:SymbolIcon Database24}">
+            <ui:CardControl Icon="{ui:SymbolIcon Database24}" Margin="0,0,0,18">
                 <ui:CardControl.Header>
                     <StackPanel>
                         <TextBlock Text="Application Info Cache" FontWeight="SemiBold" />
@@ -198,6 +198,20 @@
                     <ui:Button Content="Clear Cache" Command="{Binding ClearCacheCommand}" Margin="0,0,12,0" />
                     <ui:ToggleSwitch IsChecked="{Binding EnableAppInfoCache, Mode=TwoWay}" />
                 </StackPanel>
+            </ui:CardControl>
+
+            <!-- Reset Section -->
+            <TextBlock Text="Reset" Style="{StaticResource BcuSectionTitleStyle}" Margin="0,0,0,8" />
+            <ui:CardControl Icon="{ui:SymbolIcon ArrowReset24}">
+                <ui:CardControl.Header>
+                    <StackPanel>
+                        <TextBlock Text="Reset to Safe Defaults" FontWeight="SemiBold" />
+                        <TextBlock Text="Restore recommended safe settings (System Restore Point on, Leftover Backup on, System Components hidden)" FontSize="12" Foreground="{DynamicResource BcuTextSecondaryBrush}" TextWrapping="Wrap" />
+                    </StackPanel>
+                </ui:CardControl.Header>
+                <ui:Button Content="Reset Defaults"
+                           Icon="{ui:SymbolIcon ArrowReset24}"
+                           Command="{Binding ResetToSafeDefaultsCommand}" />
             </ui:CardControl>
         </StackPanel>
     </ScrollViewer>

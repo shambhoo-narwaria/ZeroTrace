@@ -1,4 +1,5 @@
 using System.Windows;
+using BulkCrapUninstaller.ModernUI.Services;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using UninstallTools;
@@ -146,6 +147,30 @@ public sealed partial class SettingsViewModel : ObservableObject
             if (e.PropertyName == nameof(MainWindowViewModel.IsDarkTheme))
                 OnPropertyChanged(nameof(IsDarkTheme));
         };
+    }
+
+    [RelayCommand]
+    private void ResetToSafeDefaults()
+    {
+        var confirm = MessageBox.Show(
+            "Reset all ZeroTrace settings to recommended safe defaults?\n\nThis enables System Restore Point and Leftover Backup by default, hides system components, and restores standard detection sources.",
+            "Reset to Safe Defaults",
+            MessageBoxButton.YesNo,
+            MessageBoxImage.Question);
+
+        if (confirm != MessageBoxResult.Yes)
+            return;
+
+        App.Settings.ResetToSafeDefaults();
+        App.ConfigureUninstallTools();
+        _mainVm.SetTheme(App.Settings.Current.IsDarkTheme);
+        _mainVm.AppsVm.RefreshDensity();
+        _mainVm.AppsVm.ApplyFilters();
+        _mainVm.LeftoversVm.BackupBeforeDelete = App.Settings.Current.BackupLeftoversBeforeDelete;
+
+        // Notify all bound settings toggles in SettingsPage to update immediately
+        OnPropertyChanged(string.Empty);
+        AppLogger.Info("Settings", "User reset all settings to safe defaults");
     }
 
     [RelayCommand]

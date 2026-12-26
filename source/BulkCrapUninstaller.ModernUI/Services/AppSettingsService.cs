@@ -32,8 +32,8 @@ public sealed class AppSettings
     public bool UseQuietAutomatization { get; set; } = true;
     public bool KillStuckQuietUninstallers { get; set; } = true;
     public bool AutoScanLeftoversAfterUninstall { get; set; } = true;
-    public bool CreateRestorePointByDefault { get; set; } = false;
-    public bool BackupLeftoversBeforeDelete { get; set; } = false;
+    public bool CreateRestorePointByDefault { get; set; } = true;
+    public bool BackupLeftoversBeforeDelete { get; set; } = true;
 }
 
 public sealed class AppSettingsService
@@ -66,6 +66,12 @@ public sealed class AppSettingsService
         {
             Current = new AppSettings();
         }
+    }
+
+    public void ResetToSafeDefaults()
+    {
+        Current = new AppSettings();
+        Save();
     }
 
     public void Save()
